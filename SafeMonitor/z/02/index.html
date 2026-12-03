@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  工作项目 —— 点「＋」生成一个项目卡，卡里可以再加子项目
+  ------------------------------------------------------------------
+  · 数据存阿里云 OSS：bucket=datarestore  region=oss-cn-hangzhou  file=项目.json
+    （和 z/01 写笔记同一个 bucket，只是换了个文件；匿名 GET / PUT，没有后端）
+  · 附件传到同 bucket 的 files/ 下，图片可以直接点开预览
+  · 只有亮色（米黄底 + 金色主色），没有暗色模式
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f0e8d5">
+<title>工作项目</title>
+<link rel="stylesheet" href="css/base.css?v=22">
+<link rel="stylesheet" href="css/card.css?v=23">
+<link rel="stylesheet" href="css/attach.css?v=22">
+</head>
+<body>
+
+<!-- 左侧导航：上面搜索，下面是我加过的项目标题 -->
+<aside class="side">
+  <input type="search" id="search" class="search" placeholder="搜索标题 / 内容 / 附件">
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot">
+    <span class="meta" id="status">就绪</span>
+    <button class="btn mini reload" id="reload" title="从云端重新读取">↻</button>
+  </div>
+</aside>
+
+<main>
+  <!-- 新建项目：一个加号；右边那个符号是全部收起 / 全部展开 -->
+  <div class="top-tools">
+    <button class="add-proj" id="addProj" title="新建一个项目">＋</button>
+    <button class="fold-all" id="foldAll" title="全部收起">⌃</button>
+  </div>
+
+  <!-- 项目卡都渲染在这里 -->
+  <div id="list"></div>
+</main>
+
+<!-- 附件悬浮预览（PDF / Word / Excel） -->
+<div class="file-tip" id="file-tip" hidden></div>
+
+<!-- 图片大图预览 -->
+<div class="viewer" id="viewer" hidden>
+  <img id="viewerImg" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 脚本按依赖顺序加载，靠 window.P 共享 -->
+<script src="js/config.js?v=20"></script>
+<script src="js/util.js?v=20"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/attach.js?v=20"></script>
+<script src="js/render.js?v=23"></script>
+<script src="js/main.js?v=24"></script>
+</body>
+</html>

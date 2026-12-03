@@ -1,0 +1,107 @@
+/* 工作项目 · 附件样式
+   附件虚线框（可拖入）/ 附件牌子 / 图片缩略图
+   悬浮预览（PDF、Word、Excel）/ 图片大图预览 */
+
+/* ============ 附件框 ============ */
+/* 一个虚线框体：里面是附件牌子 + ＋附件，文件可以直接拖进来 */
+.atts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 56px;
+  margin: 4px 0 0;                 /* 跟上面的正文贴紧点 */
+  padding: 8px 10px;
+  border: 2px dashed rgba(184, 135, 58, 0.4);
+  border-radius: 0;
+  background: rgba(255, 250, 240, 0.6);
+  transition: border-color .15s, background .15s;
+}
+.atts:hover { border-color: rgba(184, 135, 58, 0.75); }
+
+/* 文件拖到上面时给个反馈 */
+.atts.drop {
+  border-color: var(--accent);
+  border-style: solid;
+  background: rgba(168, 107, 15, 0.10);
+}
+
+.atts-hint { font-size: 16px; color: var(--faint); user-select: none; margin-right: auto; }
+/* 附件框里的小按钮；「＋ 附件」靠右 */
+.atts .btn.mini { font-size: 16px; padding: 4px 11px; }
+.atts .btn.mini[data-addatt] { margin-left: auto; }
+.atts .btn.plus { font-size: 20px; padding: 2px 11px 4px; }
+
+/* ============ 附件牌子 ============ */
+.att {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fffdf7;
+  font-size: 17px;
+  color: var(--fg);
+  text-decoration: none;
+}
+.att:hover { border-color: var(--accent); color: var(--accent); }
+.att-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.att svg { width: 15px; height: 15px; flex: none; }
+
+.att-del {
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0 0 2px;
+}
+.att-del:hover { color: #b3261e; }
+
+/* 图片附件：直接显示缩略图，点开看大图 */
+.att.img { padding: 0; border-radius: 10px; overflow: hidden; background: none; border-color: var(--line); }
+.att.img img { display: block; width: 88px; height: 88px; object-fit: cover; cursor: zoom-in; }
+.att.img .att-del {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(43, 39, 24, 0.72);
+  color: #fff;
+  font-size: 13px;
+  padding: 0;
+}
+
+/* ============ 附件悬浮预览（PDF / Word / Excel） ============ */
+.file-tip {
+  position: fixed;
+  z-index: 70;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf7;
+  box-shadow: 0 14px 34px rgba(60, 45, 20, 0.28);
+  pointer-events: auto;          /* 鼠标能移进来翻看 */
+}
+.file-tip img { display: block; max-width: 460px; max-height: 340px; min-width: 200px; min-height: 140px; background: var(--panel-2); }
+.file-tip iframe { display: block; width: min(660px, 48vw); height: min(760px, 78vh); border: 0; background: #fff; }
+.file-tip-hint { margin: 0; padding: 10px 12px; max-width: 320px; font-size: 16px; line-height: 1.6; color: var(--mut); }
+
+/* ============ 图片大图预览 ============ */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 17, 8, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.viewer img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, .5); }

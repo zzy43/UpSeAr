@@ -1,0 +1,256 @@
+/* 工作项目 · 卡片样式
+   三层结构：项目（土黄框）→ 子项目（蓝灰框）→ 小子项目（紫框）
+   标题 / 正文 / 折叠三角 / 删除按钮 / 附件行 */
+
+/* ============ 项目卡 ============ */
+.proj {
+  background: var(--panel);
+  border: 2px solid var(--brown);      /* 四面都是土黄边框 */
+  border-radius: 0;                   /* 直角 */
+  padding: 0 16px 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(90, 74, 40, 0.08);
+}
+
+/* 卡头：三角 + 标题输入 + 删除 */
+.proj-head { display: flex; align-items: center; gap: 0; margin-left: -16px; }
+
+/* 收起 / 展开的三角 */
+.fold-btn {
+  flex: none;
+  width: 26px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.fold-btn:hover { color: var(--accent); }
+
+/* 折叠态：不压扁、不带删除按钮；宽度跟着标题字数走，多个折叠卡能排在同一行 */
+.proj.folded, .sub.folded, .ss.folded {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: top;
+  margin: 0 8px 8px 0;
+  padding: 0 14px 0 4px;
+  cursor: pointer;
+}
+.proj.folded { height: 44px; }
+.sub.folded { height: 38px; }
+.ss.folded { height: 34px; }
+
+.proj.folded .fold-btn { height: 30px; width: 24px; font-size: 18px; }
+.sub.folded .fold-btn { height: 26px; width: 22px; font-size: 16px; }
+.ss.folded .fold-btn { height: 24px; width: 20px; font-size: 14px; }
+
+/* 折叠小卡里的标题：纯文字，宽度就是文字本身的宽度 */
+.t-txt {
+  font-weight: 700;
+  color: #1d1a0e;
+  white-space: nowrap;
+  max-width: 56vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.proj.folded .t-txt { font-size: 23px; }
+.sub.folded .t-txt { font-size: 20px; }
+.ss.folded .t-txt { font-size: 18px; }
+
+.proj.folded:hover { box-shadow: 0 3px 10px rgba(184, 135, 58, 0.3); }
+.sub.folded:hover { background: #f4f8ff; }
+.ss.folded:hover { background: #f8f3ff; }
+
+.proj-del {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: #fffdf7;
+  color: var(--faint);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.proj-del:hover { border-color: #b3261e; color: #b3261e; }
+
+/* ============ 标题 / 正文 ============ */
+/* 平时无边框，点进去就能写 */
+.t-in, .b-in {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  outline: none;
+  padding: 5px 8px;
+}
+.t-in:hover, .b-in:hover { border-color: var(--line); }
+.t-in:focus, .b-in:focus { border-color: var(--accent); background: #fffdf7; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* 标题框：默认不显示边框，鼠标移上去 / 输入时才描边（用所在层的颜色） */
+.proj-head > .t-in { border-color: transparent; }
+.proj-head > .t-in:hover { border-color: rgba(184, 135, 58, 0.85); }
+.proj-head > .t-in:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(184, 135, 58, 0.18); }
+
+.sub-head > .t-in { border-color: transparent; }
+.sub-head > .t-in:hover { border-color: rgba(122, 152, 184, 0.9); }
+.sub-head > .t-in:focus { border-color: #6f8fae; box-shadow: 0 0 0 3px rgba(122, 152, 184, 0.2); }
+
+.ss-head > .t-in { border-color: transparent; }
+.ss-head > .t-in:hover { border-color: rgba(150, 116, 176, 0.9); }
+.ss-head > .t-in:focus { border-color: #9674b0; box-shadow: 0 0 0 3px rgba(150, 116, 176, 0.2); }
+
+/* 标题：直角、上下不留白 */
+.t-in { font-size: 24px; font-weight: 700; line-height: 1.3; color: #1d1a0e; padding: 0 8px; border-radius: 0; }
+
+/* 正文：至少 8 行高，淡黄底，颜色比标题淡一档
+   （是 contenteditable 的 div，所以不带 textarea 的 resize / overflow） */
+.b-in {
+  font-size: 20px;
+  line-height: 1.6;
+  min-height: 262px;                   /* 20px × 1.6 × 8 行 ≈ 256，留点余量 */
+  margin-top: 6px;
+  background: #fffaf0;
+  border: 1px solid rgba(184, 135, 58, 0.45);
+  color: #5a4f33;                      /* 比标题（#1d1a0e）淡，偏棕 */
+  border-radius: 0;
+  white-space: pre-wrap;               /* 保留空格和换行 */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+/* 加粗的内容比正文深一点，看得出来 */
+.b-in b, .b-in strong { font-weight: 700; color: #2b2416; }
+.b-in:hover { border-color: var(--brown); }
+.b-in:focus { color: #3d3524; background: #fffdf7; }
+.t-in::placeholder, .b-in::placeholder { color: var(--faint); font-weight: 400; }
+
+/* 正文通栏：左右不留边，铺到卡片内壁 */
+.proj > .b-in {
+  display: block;
+  width: calc(100% + 32px);
+  margin: 0 -16px 0;                /* 直接贴住标题，不留缝 */
+  padding: 10px 16px;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  min-height: 262px;
+}
+.sub > .b-in {
+  display: block;
+  width: calc(100% + 22px);
+  margin: 0 -11px 0;
+  padding: 9px 11px;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  min-height: 130px;
+}
+
+/* ============ 子项目（第二层） ============ */
+.subs { margin: 8px 0 4px; }
+.sub {
+  background: #fbfcff;
+  border: 2px solid rgba(122, 152, 184, 0.75);   /* 蓝灰边框，跟主项目的土黄分开 */
+  border-radius: 0;
+  padding: 0 11px 10px;
+  margin-bottom: 9px;
+  box-shadow: 0 1px 3px rgba(60, 82, 110, 0.06);
+}
+.subs .sub:last-child { margin-bottom: 0; }
+
+/* 附件那一行：左边一个「＋」加子项目，右边是附件虚线框 */
+.atts-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; }
+.atts-row > .atts { flex: 1; min-width: 0; margin: 0; }
+
+.sub-add {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px dashed rgba(122, 152, 184, 0.8);
+  border-radius: 50%;
+  background: transparent;
+  color: #6d8ba8;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
+.sub-add:hover { border-color: #4d7093; color: #3f6280; background: rgba(122, 152, 184, 0.12); }
+
+.sub-head { display: flex; align-items: center; gap: 0; margin-left: -11px; }
+.sub .fold-btn { height: 28px; width: 23px; font-size: 17px; }
+.sub .t-in { font-size: 20px; }
+/* 子项目的内容框：小一点，但也给 4 行 */
+.sub .b-in { font-size: 19px; min-height: 130px; background: #fffdf7; border-color: rgba(122, 152, 184, 0.45); }
+
+.sub-del {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sub-del:hover { border-color: #b3261e; color: #b3261e; }
+
+/* ============ 小子项目（第三层） ============ */
+.ss-list { margin: 8px 0 0 6px; }
+.ss-list:empty { display: none; }
+.ss {
+  background: #fdfbff;
+  border: 2px solid rgba(150, 116, 176, 0.85);   /* 紫色：第三层，跟土黄 / 蓝灰错开 */
+  border-radius: 0;
+  padding: 0 10px 8px;
+  margin-bottom: 8px;
+}
+.ss-list .ss:last-child { margin-bottom: 0; }
+.ss-head { display: flex; align-items: center; gap: 0; margin-left: -10px; }
+.ss .fold-btn { height: 26px; width: 21px; font-size: 15px; }
+.ss .fold-btn:hover { color: #7a5a99; }
+.ss .t-in { font-size: 18px; }
+.ss .b-in {
+  font-size: 17px;
+  min-height: 96px;
+  background: #fbf8ff;
+  border-color: rgba(150, 116, 176, 0.45);
+}
+.ss .t-in:focus, .ss .b-in:focus { border-color: rgba(150, 116, 176, 0.9); box-shadow: 0 0 0 3px rgba(150, 116, 176, 0.18); }
+.ss > .b-in {
+  display: block;
+  width: calc(100% + 20px);
+  margin: 0 -10px 0;
+  padding: 8px 10px;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  min-height: 96px;
+}
+.ss-del {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ss-del:hover { border-color: #b3261e; color: #b3261e; }

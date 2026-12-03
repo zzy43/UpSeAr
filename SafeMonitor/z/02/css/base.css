@@ -1,0 +1,216 @@
+/* 工作项目 · 基础样式
+   变量 / 重置 / 页面布局 / 左侧导航 / 按钮 / 空态 / 轻提示 / 窄屏适配
+   只有亮色一套（米黄底 + 金色主色），不做暗色模式 */
+
+:root {
+  --bg: #f0e8d5;
+  --panel: #faf5e9;
+  --panel-2: rgba(90, 74, 40, 0.05);
+  --line: rgba(90, 74, 40, 0.18);
+  --line-strong: rgba(90, 74, 40, 0.32);
+  --fg: #2b2718;
+  --mut: rgba(43, 39, 24, 0.62);
+  --faint: rgba(43, 39, 24, 0.42);
+  --accent: #a86b0f;
+  --accent-soft: rgba(168, 107, 15, 0.16);
+  --brown: #b8873a;          /* 土黄：项目卡边框 */
+  --ok: #1a7a35;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* .btn 的 display 会盖掉 hidden，强制一下 */
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 20px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ============ 左侧导航 ============ */
+.side {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 22%;                      /* 跟着屏幕宽度走 */
+  min-width: 210px;
+  max-width: 340px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 12px 12px;
+  background: #f4eedd;
+  border-right: 1px solid var(--line);
+}
+
+.search {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf7;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 18px;
+  outline: none;
+  flex: none;
+}
+.search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* 搜索下面的标题列表 */
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nav-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item:hover { background: #fffdf7; border-color: var(--line-strong); }
+.nav-item.on { background: #fffdf7; border-color: var(--brown); color: var(--accent); }
+.nav-n { font-size: 15px; font-weight: 400; color: var(--faint); margin-left: 6px; }
+.nav-empty { font-size: 17px; color: var(--faint); padding: 8px 4px; }
+
+.side-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.meta { font-size: 15px; color: var(--faint); line-height: 1.3; }
+
+/* ============ 通用按钮 ============ */
+.btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf7;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.mini { padding: 5px 13px; font-size: 17px; }
+/* 添加子项目：只要一个加号 */
+.btn.plus { padding: 3px 12px 5px; font-size: 21px; font-weight: 400; line-height: 1; }
+/* 只留一个 ↻ 的刷新按钮 */
+.reload { font-size: 18px; padding: 4px 10px; }
+
+/* ============ 布局 ============ */
+/* 内容区吃满剩下那一块，不卡固定宽度 */
+main { flex: 1; min-width: 0; max-width: none; padding: 18px 22px 44px; }
+
+/* 顶部工具条：左边大加号（新建项目），右边一个符号（全部收起 / 展开） */
+.top-tools { display: flex; align-items: stretch; gap: 8px; margin: 2px 0 24px; }
+.add-proj {
+  flex: 1;
+  display: block;
+  width: auto;
+  height: 62px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--faint);
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
+.add-proj:hover { border-color: var(--accent); color: var(--accent); background: rgba(168, 107, 15, 0.05); }
+
+.fold-all {
+  flex: none;
+  width: 64px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--faint);
+  font-family: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fold-all:hover { border-color: var(--accent); color: var(--accent); background: rgba(168, 107, 15, 0.05); }
+
+/* ============ 空态 / 轻提示 ============ */
+.empty {
+  padding: 30px 18px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 19px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(43, 39, 24, 0.9);
+  color: #fff;
+  font-size: 19px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s, transform .22s;
+  z-index: 80;
+  max-width: 86vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============ 窄屏：导航条挪到上面，横着滚 ============ */
+@media (max-width: 760px) {
+  body { flex-direction: column; align-items: stretch; }
+  .side {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    height: auto;
+    gap: 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+  .nav-item { width: auto; max-width: 60vw; }
+  .side-foot { justify-content: flex-start; }
+  main { padding: 14px 12px 40px; }
+}
