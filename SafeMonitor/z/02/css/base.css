@@ -88,11 +88,13 @@ body {
   font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.nav-item:active { cursor: grabbing; }
 .nav-item:hover { background: #fffdf7; border-color: var(--line-strong); }
 .nav-item.on { background: #fffdf7; border-color: var(--brown); color: var(--accent); }
 .nav-n { font-size: 15px; font-weight: 400; color: var(--faint); margin-left: 6px; }

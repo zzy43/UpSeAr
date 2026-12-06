@@ -12,12 +12,12 @@
   min-height: 56px;
   margin: 4px 0 0;                 /* 跟上面的正文贴紧点 */
   padding: 8px 10px;
-  border: 2px dashed rgba(184, 135, 58, 0.4);
+  border: 2px dashed var(--layer-soft);
   border-radius: 0;
-  background: rgba(255, 250, 240, 0.6);
+  background: var(--layer-bg);
   transition: border-color .15s, background .15s;
 }
-.atts:hover { border-color: rgba(184, 135, 58, 0.75); }
+.atts:hover { border-color: var(--layer-mid); }
 
 /* 文件拖到上面时给个反馈 */
 .atts.drop {
@@ -27,8 +27,9 @@
 }
 
 .atts-hint { font-size: 16px; color: var(--faint); user-select: none; margin-right: auto; }
-/* 附件框里的小按钮；「＋ 附件」靠右 */
-.atts .btn.mini { font-size: 16px; padding: 4px 11px; }
+/* 附件框里的小按钮；「＋ 附件」靠右，颜色跟本层主题色 */
+.atts .btn.mini { font-size: 16px; padding: 4px 11px; border-color: var(--layer-mid); color: var(--layer); }
+.atts .btn.mini:hover { border-color: var(--layer); }
 .atts .btn.mini[data-addatt] { margin-left: auto; }
 .atts .btn.plus { font-size: 20px; padding: 2px 11px 4px; }
 

@@ -53,6 +53,7 @@ window.P = window.P || {};
     const anyOpen = ids.some(id => !P.folded.has(id));
     ids.forEach(id => { if (anyOpen) P.folded.add(id); else P.folded.delete(id); });
     P.saveFolded();
+    P.setAllAttsHidden(anyOpen);      // 全部收起时附件行也一起收起；全部展开时都放出来
     P.render();
     syncFoldAll();
   });
@@ -102,6 +103,186 @@ window.P = window.P || {};
     }
 
     P.scheduleSave();
+  });
+
+  /* ---------- 拖动排序：折叠的小标题条 + 左侧导航 ---------- */
+  let dragKind = null, dragId = null, dragOver = null;
+
+  function clearDropHint() {
+    if (dragOver) { dragOver.classList.remove('drop-hint'); dragOver = null; }
+  }
+
+  const kindOfCard = el => el.classList.contains('proj') ? 'proj'
+    : el.classList.contains('sub') ? 'sub' : 'ss';
+  const idOfCard = el => el.dataset.ssid || el.dataset.sid || el.dataset.pid;
+
+  /** 找到某个 id 所在的那个数组（同层移动用） */
+  function listContaining(kind, id) {
+    if (kind === 'proj') return S.DATA.projects;
+    for (let i = 0; i < S.DATA.projects.length; i++) {
+      const p = S.DATA.projects[i];
+      const subs = p.children || [];
+      if (kind === 'sub' && subs.some(s => s.id === id)) return subs;
+      for (let j = 0; j < subs.length; j++) {
+        const ss = subs[j].children || [];
+        if (kind === 'ss' && ss.some(x => x.id === id)) return ss;
+      }
+    }
+    return null;
+  }
+
+  /** 把 fromId 挪到 toId 的位置 */
+  function moveWithin(list, fromId, toId) {
+    const from = list.findIndex(x => x.id === fromId);
+    const to = list.findIndex(x => x.id === toId);
+    if (from < 0 || to < 0 || from === to) return false;
+    const item = list.splice(from, 1)[0];
+    list.splice(to, 0, item);
+    return true;
+  }
+
+  function dragStart(e, el, kind, id) {
+    dragKind = kind;
+    dragId = id;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', id);
+    el.classList.add('dragging');
+  }
+
+  function dragEnd() {
+    Array.prototype.forEach.call(document.querySelectorAll('.dragging'), el => el.classList.remove('dragging'));
+    clearDropHint();
+    dragKind = dragId = null;
+  }
+
+  // 折叠小卡之间拖动
+  listEl.addEventListener('dragstart', e => {
+    const card = e.target.closest('.proj.folded, .sub.folded, .ss.folded');
+    if (!card) return;
+    dragStart(e, card, kindOfCard(card), idOfCard(card));
+  });
+
+  listEl.addEventListener('dragover', e => {
+    if (!dragId) return;
+    const card = e.target.closest('.proj.folded, .sub.folded, .ss.folded');
+    if (card) {
+      if (kindOfCard(card) !== dragKind) return;
+      e.preventDefault();                       // 每次都要调，否则松手时 drop 会被浏览器取消
+      if (card !== dragOver) { clearDropHint(); dragOver = card; card.classList.add('drop-hint'); }
+      return;
+    }
+    // 拖到同一层的空白处（折叠卡之间的空隙）也算数，松手就挪到最后
+    const box = e.target.closest('.subs, .ss-list, #list');
+    if (box) {
+      e.preventDefault();
+      if (box !== dragOver) { clearDropHint(); dragOver = box; box.classList.add('drop-hint'); }
+    }
+  });
+
+  listEl.addEventListener('drop', e => {
+    if (!dragId) return;                       // 不是标题拖动（文件拖入走另一个监听）
+    const card = e.target.closest('.proj.folded, .sub.folded, .ss.folded');
+    clearDropHint();
+    const list = listContaining(dragKind, dragId);
+
+    if (card) {
+      const toId = idOfCard(card);
+      if (!list || toId === dragId || !list.some(x => x.id === toId)) return;
+      e.preventDefault();
+      if (moveWithin(list, dragId, toId)) { P.render(); P.scheduleSave(); }
+    } else if (e.target.closest('.subs, .ss-list, #list') && list) {
+      // 拖到空白处：挪到这一层的最后
+      e.preventDefault();
+      const from = list.findIndex(x => x.id === dragId);
+      if (from >= 0 && from < list.length - 1) {
+        list.push(list.splice(from, 1)[0]);
+        P.render();
+        P.scheduleSave();
+      }
+    }
+    dragKind = dragId = null;
+  });
+
+  listEl.addEventListener('dragend', dragEnd);
+
+  // 左侧导航里拖动改项目顺序
+  navEl.addEventListener('dragstart', e => {
+    const it = e.target.closest('.nav-item');
+    if (!it) return;
+    dragStart(e, it, 'proj', it.dataset.goto);
+  });
+
+  navEl.addEventListener('dragover', e => {
+    if (!dragId) return;
+    const it = e.target.closest('.nav-item');
+    if (!it || it.dataset.goto === dragId) return;
+    e.preventDefault();                          // 同上：每次 dragover 都得 preventDefault
+    if (it !== dragOver) { clearDropHint(); dragOver = it; it.classList.add('drop-hint'); }
+  });
+
+  navEl.addEventListener('drop', e => {
+    if (!dragId) return;
+    const it = e.target.closest('.nav-item');
+    clearDropHint();
+    if (!it) return;
+    e.preventDefault();
+    if (moveWithin(S.DATA.projects, dragId, it.dataset.goto)) { P.render(); P.scheduleSave(); }
+    dragKind = dragId = null;
+  });
+
+  navEl.addEventListener('dragend', dragEnd);
+
+  /* ---------- 正文里按 Tab：缩进 4 个空格 ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const el = document.activeElement;
+    if (!el || !el.classList || !el.classList.contains('b-in')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, '    ');
+  });
+
+  /** 光标是不是在正文的最末尾（后面只剩空白/空行） */
+  function caretAtEnd(el) {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return false;
+    const r = sel.getRangeAt(0);
+    if (!r.collapsed) return false;                  // 选中了一段内容：不当成"末尾"
+    if (!el.contains(r.endContainer)) return false;
+    const after = r.cloneRange();
+    after.selectNodeContents(el);
+    after.setStart(r.endContainer, r.endOffset);
+    // 光标后面还有文字 → 说明是在中间，只删字不改高度
+    return !after.toString().replace(/[\s\u00a0\u200b]/g, '');
+  }
+
+  /* ---------- 正文末尾按 Delete：框高减一行（Backspace 不管，光标在中间也不管） ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Delete') return;
+    const el = document.activeElement;
+    if (!el || !el.classList || !el.classList.contains('b-in')) return;
+    if (!caretAtEnd(el)) return;                     // 只有停在文字末尾才收行高
+
+    const m = P.lineMetrics(el);
+
+    // 量两样：现在显示多高、内容本身需要多高（临时去掉 min-height 才能量准）
+    const shownH = el.clientHeight;
+    const prevMin = el.style.minHeight;
+    el.style.minHeight = '0px';
+    const contentH = el.clientHeight;
+    el.style.minHeight = prevMin;
+
+    const need = Math.max(1, Math.ceil((contentH - m.pad) / m.lh));
+    const shown = Math.max(1, Math.round((shownH - m.pad) / m.lh));
+    const cur = parseInt(el.dataset.lines, 10) || shown;
+    const next = Math.max(need, cur - 1);
+    if (next >= cur) return;                 // 已经到内容高度了
+
+    el.dataset.lines = String(next);
+    el.style.minHeight = (m.lh * next + m.pad) + 'px';
+
+    const card = el.closest('.ss') || el.closest('.sub') || el.closest('.proj');
+    const id = card && (card.dataset.ssid || card.dataset.sid || card.dataset.pid);
+    if (id) P.setBodyLines(id, next);
   });
 
   /* ---------- 正文加粗：选中后 Ctrl+B（Mac 上 ⌘+B） ---------- */
@@ -220,15 +401,39 @@ window.P = window.P || {};
       return;
     }
 
-    // 移除附件（云端文件不删）
+    // 完成标记：一个符号，点一下在已完成 / 未完成之间切
+    const dm = t.closest('[data-done-toggle]');
+    if (dm) {
+      const card = dm.closest('.ss') || dm.closest('.sub') || dm.closest('.proj');
+      const o = card && P.objOf(card);
+      if (!o) return;
+      o.done = o.done ? '' : P.stamp();
+      P.render();
+      P.scheduleSave();
+      return;
+    }
+
+    // 正文右下角：切开 / 合上附件行
+    const at = t.closest('[data-toggleatts]');
+    if (at) {
+      const show = P.toggleAtts(at.dataset.toggleatts);
+      const card = at.closest('.ss') || at.closest('.sub') || at.closest('.proj');
+      const row = card && card.querySelector(':scope > .atts-row');
+      if (row) row.classList.toggle('collapsed', !show);
+      at.textContent = show ? '▾' : '▸';
+      at.title = show ? '收起附件' : '展开附件';
+      return;
+    }
+
+    // 移除附件
     if (t.closest('[data-delatt]')) {
       const key = t.closest('[data-delatt]').dataset.delatt;
       const o = P.objOf(t.closest('.atts'));
       if (!o) return;
+      if (!confirm('移除附件「' + P.attName(key) + '」？')) return;
       o.atts = o.atts.filter(k => k !== key);
       P.render();
       P.scheduleSave();
-      P.toast('附件已移除（云端文件没删）');
     }
   });
 

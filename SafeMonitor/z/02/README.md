@@ -121,7 +121,7 @@ python -m http.server 8811
 |---|---|
 | 换 bucket / 换数据文件名 | `js/config.js` 的 `P.OSS` |
 | 改配色（米黄/土黄/蓝灰/紫） | `css/base.css` 顶部 `:root` 变量；三层边框色在 `card.css` 里搜 `rgba(184, 135, 58` / `rgba(122, 152, 184` / `rgba(150, 116, 176` |
-| 正文框高度（现在是 8 行） | `css/card.css` 的 `.b-in { min-height }`（20px × 1.6 × 行数） |
+| 正文框高度（默认 8 行） | `css/card.css` 的 `.b-in { min-height }`（20px × 1.6 × 行数）。内容多了会自己往上长；在正文里按 **Delete** 键可以一行一行往下收（Backspace 不改高度），记录在 `proj.bodyLines`，逻辑在 `main.js` 的 keydown |
 | 左侧导航宽度 | `css/base.css` 的 `.side { width: 22% }` |
 | 自动保存延迟（现在 800ms） | `js/data.js` 的 `scheduleSave()` |
 | 加一个新字段（比如"负责人"） | ① `data.js` 的 `newProj()` / `normalizeData()` 加字段；② `attach.js` 不用管；③ `render.js` 的 `projHtml()` 加一个 `<input data-f="owner">`；④ `main.js` 的 input 事件不用改（`data-f` 会自动写进对象） |
@@ -131,6 +131,7 @@ python -m http.server 8811
 | 正文加粗的快捷键（现在 Ctrl/⌘+B） | `js/main.js` 里的那个 `keydown` 监听（`document.execCommand('bold')`） |
 | 正文允许更多格式（下划线/列表） | 在 `main.js` 加对应的 `execCommand` 快捷键；`render.js` 的 `cleanHtml()` 保留要用的标签 |
 | 折叠小卡的高度 / 字号 | `css/card.css` 搜索 `.proj.folded` / `.t-txt` |
+| 正文右下角那两个小图标 | 生成在 `render.js` 的 `bodyTools()`，样式在 `card.css` 搜 `.body-tools` / `.att-count` / `.atts-toggle` |
 | 顶部"全部收起/展开"按钮的位置或图标 | `index.html` 的 `.top-tools`，图标在 `main.js` 的 `syncFoldAll()` |
 
 **改完 CSS / JS 一定要改 `index.html` 里的版本号**：
@@ -179,6 +180,8 @@ python -m http.server 8811
 - 顶部加号右边加了「全部收起 / 全部展开」符号；折叠态不再压扁，改成按标题宽度收缩的小卡，
   多个收起的内容排在同一行，且折叠时不显示删除按钮。
 - 折叠状态改为**同时存云端**（`folded` 字段），关闭后重新打开、换设备打开都是上次的样子。
+- 正文右下角加了小工具：有附件时显示「回形针 + 数量」，旁边一个 ▾/▸ 用来单独收放这条的附件行
+  （只记本机 localStorage：`proj.attsHidden`）。正文因此套了一层 `.body-wrap` 做定位锚点。
 
 ---
 

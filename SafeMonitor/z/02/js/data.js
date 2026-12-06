@@ -18,9 +18,9 @@ window.P = window.P || {};
   /* ---------- 空数据 / 新建对象 ---------- */
   function emptyData() { return { app: '工作项目', version: 2, updated: '', projects: [] }; }
 
-  function newProj() { return { id: P.uid(), title: '', body: '', atts: [], created: P.stamp(), children: [] }; }
-  function newSub() { return { id: P.uid(), title: '', body: '', atts: [], created: P.stamp(), children: [] }; }
-  function newSs() { return { id: P.uid(), title: '', body: '', atts: [], created: P.stamp() }; }
+  function newProj() { return { id: P.uid(), title: '', body: '', atts: [], done: '', created: P.stamp(), children: [] }; }
+  function newSub() { return { id: P.uid(), title: '', body: '', atts: [], done: '', created: P.stamp(), children: [] }; }
+  function newSs() { return { id: P.uid(), title: '', body: '', atts: [], done: '', created: P.stamp() }; }
 
   /** 清洗附件 key 列表 */
   const normAtts = a => (Array.isArray(a) ? a : []).map(k => String(k)).filter(Boolean);
@@ -32,6 +32,7 @@ window.P = window.P || {};
       title: String((c && c.title) || ''),
       body: String((c && c.body) || ''),
       atts: normAtts(c && c.atts),
+      done: String((c && c.done) || ''),
       created: String((c && c.created) || ''),
       children: deep && Array.isArray(c && c.children)
         ? c.children.map(x => normChild(x, false))
@@ -54,6 +55,7 @@ window.P = window.P || {};
         title: String((p && (p.title || p.name)) || ''),
         body: String((p && (p.body || p.memo)) || ''),
         atts: normAtts(p && p.atts),
+        done: String((p && p.done) || ''),
         created: String((p && (p.created || p.start)) || ''),
         children: (Array.isArray(p && p.children) ? p.children : []).map(s => normChild(s, true))
       })).filter(p => p.title || p.body || p.atts.length || p.children.length)

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  工作项目（只读）—— 只看不改
+  ------------------------------------------------------------------
+  · 和 index.html 读同一份数据：datarestore / 项目.json
+  · 没有任何编辑入口：不能改标题/正文、不能增删卡片、不能传附件
+  · 可以做的：搜索、折叠展开、看附件（图片点开大图、PDF/Office 悬浮预览）
+  · 样式直接复用 css/base.css + card.css + attach.css，只补一点点 read.css
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f0e8d5">
+<title>项目阅览</title>
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/card.css?v=1">
+<link rel="stylesheet" href="css/attach.css?v=1">
+<link rel="stylesheet" href="css/read.css?v=6">
+</head>
+<body>
+
+<!-- 左侧导航：搜索 + 项目标题（点一下跳过去） -->
+<aside class="side">
+  <div class="side-top">
+    <input type="search" id="search" class="search" placeholder="">
+    <button class="fold-all" id="foldAll" title="全部收起">⌃</button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot">
+    <span class="meta" id="status">就绪</span>
+    <button class="btn mini reload" id="reload" title="重新读取">↻</button>
+  </div>
+</aside>
+
+<main>
+  <div id="list"></div>
+</main>
+
+<!-- 附件悬浮预览（PDF / Word / Excel） -->
+<div class="file-tip" id="file-tip" hidden></div>
+
+<!-- 图片大图预览 -->
+<div class="viewer" id="viewer" hidden>
+  <img id="viewerImg" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js?v=1"></script>
+<script src="js/util.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/read.js?v=2"></script>
+</body>
+</html>

@@ -3,9 +3,14 @@
    标题 / 正文 / 折叠三角 / 删除按钮 / 附件行 */
 
 /* ============ 项目卡 ============ */
+/* 每层一个主题色：卡片边框、正文框、附件框、加号、完成标记都用这一套，保证统一 */
+.proj { --layer: #b8873a; --layer-soft: rgba(184, 135, 58, 0.40); --layer-mid: rgba(184, 135, 58, 0.80); --layer-bg: rgba(255, 250, 240, 0.65); --body-bg: #fffaf0; --body-bg-focus: #fffdf7; }
+.sub  { --layer: #7a98b8; --layer-soft: rgba(122, 152, 184, 0.40); --layer-mid: rgba(122, 152, 184, 0.85); --layer-bg: rgba(244, 248, 255, 0.72); --body-bg: #f7faff; --body-bg-focus: #fbfdff; }
+.ss   { --layer: #9674b0; --layer-soft: rgba(150, 116, 176, 0.42); --layer-mid: rgba(150, 116, 176, 0.85); --layer-bg: rgba(250, 246, 255, 0.72); --body-bg: #faf7ff; --body-bg-focus: #fcfaff; }
+
 .proj {
   background: var(--panel);
-  border: 2px solid var(--brown);      /* 四面都是土黄边框 */
+  border: 2px solid var(--layer);      /* 四面边框 */
   border-radius: 0;                   /* 直角 */
   padding: 0 16px 12px;
   margin-bottom: 18px;
@@ -38,8 +43,17 @@
   vertical-align: top;
   margin: 0 8px 8px 0;
   padding: 0 14px 0 4px;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;               /* 拖动时别变成选文字 */
 }
+.proj.folded:active, .sub.folded:active, .ss.folded:active { cursor: grabbing; }
+/* 折叠卡的三角挡一下鼠标，这样从三角上按下去也是拖整张卡 */
+.proj.folded > .fold-btn,
+.sub.folded > .fold-btn,
+.ss.folded > .fold-btn { pointer-events: none; }
+/* 拖动中 / 拖到它身上时的反馈 */
+.dragging { opacity: .4; }
+.drop-hint { outline: 2px dashed var(--accent); outline-offset: 2px; }
 .proj.folded { height: 44px; }
 .sub.folded { height: 38px; }
 .ss.folded { height: 34px; }
@@ -115,12 +129,11 @@
 .b-in {
   font-size: 20px;
   line-height: 1.6;
-  min-height: 262px;                   /* 20px × 1.6 × 8 行 ≈ 256，留点余量 */
+  min-height: 262px;                   /* 20px × 1.6 × 8 行 ≈ 256：最少给 8 行，内容多了往上长 */
   margin-top: 6px;
-  background: #fffaf0;
-  border: 1px solid rgba(184, 135, 58, 0.45);
-  color: #5a4f33;                      /* 比标题（#1d1a0e）淡，偏棕 */
-  border-radius: 0;
+  background: var(--body-bg);
+  border: 1px solid var(--layer-soft);
+  color: #5a4f33;                      /* 比标题（#1d1a0e）淡，偏棕 */  border-radius: 0;
   white-space: pre-wrap;               /* 保留空格和换行 */
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -128,12 +141,64 @@
 }
 /* 加粗的内容比正文深一点，看得出来 */
 .b-in b, .b-in strong { font-weight: 700; color: #2b2416; }
-.b-in:hover { border-color: var(--brown); }
-.b-in:focus { color: #3d3524; background: #fffdf7; }
+.b-in:hover { border-color: var(--layer); }
+.b-in:focus { color: #3d3524; background: var(--body-bg-focus); }
 .t-in::placeholder, .b-in::placeholder { color: var(--faint); font-weight: 400; }
 
+/* 附件行右边的完成标记：跟「添加子项目」那个标签一个样式（虚线、透明底），只是改成正方形 */
+.done-box {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.done-mark {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px dashed var(--layer-mid);
+  border-radius: 0;                 /* 直角正方形 */
+  background: transparent;          /* 不要按钮自带底色 */
+  color: var(--layer);
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.done-mark:hover { border-color: var(--layer); background: var(--layer-bg); }
+/* 未完成：勾（点它标记完成）；已完成：叉（点它取消，略淡） */
+.done-mark.ok { opacity: 1; }
+.done-mark.no { opacity: .55; }
+.done-mark.no:hover { opacity: 1; }
+
+/* 已完成：折叠小卡和展开的大卡都变灰一点 */
+.proj.folded.is-done,
+.sub.folded.is-done,
+.ss.folded.is-done {
+  border-color: #c6c2b7;
+  background: #f1efe9;
+  box-shadow: none;
+}
+.proj.folded.is-done .t-txt,
+.sub.folded.is-done .t-txt,
+.ss.folded.is-done .t-txt { color: #9d9789; }
+.proj.folded.is-done .fold-btn,
+.sub.folded.is-done .fold-btn,
+.ss.folded.is-done .fold-btn { color: #b7b2a6; }
+
+/* 展开状态下的已完成：底色和文字都灰一档 */
+.proj.is-done,
+.sub.is-done,
+.ss.is-done { background: #f4f2ed; }
+.proj.is-done .t-in,
+.sub.is-done .t-in,
+.ss.is-done .t-in { color: #857f73; }
+.proj.is-done > .body-wrap > .b-in,
+.sub.is-done > .body-wrap > .b-in,
+.ss.is-done > .body-wrap > .b-in { background: #f8f6f1; color: #857f73; }
+
 /* 正文通栏：左右不留边，铺到卡片内壁 */
-.proj > .b-in {
+.proj > .body-wrap > .b-in {
   display: block;
   width: calc(100% + 32px);
   margin: 0 -16px 0;                /* 直接贴住标题，不留缝 */
@@ -141,9 +206,8 @@
   border-left: 0;
   border-right: 0;
   border-radius: 0;
-  min-height: 262px;
 }
-.sub > .b-in {
+.sub > .body-wrap > .b-in {
   display: block;
   width: calc(100% + 22px);
   margin: 0 -11px 0;
@@ -151,14 +215,57 @@
   border-left: 0;
   border-right: 0;
   border-radius: 0;
-  min-height: 130px;
 }
+
+/* 正文外面套一层定位容器，右下角才能浮小工具 */
+.body-wrap { position: relative; }
+
+/* 正文右下角：附件数量 + 附件行收放 */
+.body-tools {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+.att-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border: 1px solid var(--layer-soft);
+  background: var(--body-bg-focus);
+  color: var(--layer);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: default;
+}
+.att-count svg { width: 12px; height: 12px; }
+.att-count b { font-weight: 700; }
+.atts-toggle {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--layer-soft);
+  background: var(--body-bg-focus);
+  color: var(--layer);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.atts-toggle:hover { border-color: var(--layer); }
+
+/* 附件行被收起 */
+.atts-row.collapsed { display: none; }
 
 /* ============ 子项目（第二层） ============ */
 .subs { margin: 8px 0 4px; }
 .sub {
   background: #fbfcff;
-  border: 2px solid rgba(122, 152, 184, 0.75);   /* 蓝灰边框，跟主项目的土黄分开 */
+  border: 2px solid var(--layer-mid);   /* 跟本层主题色一致 */
   border-radius: 0;
   padding: 0 11px 10px;
   margin-bottom: 9px;
@@ -177,23 +284,23 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 2px dashed rgba(122, 152, 184, 0.8);
+  border: 2px dashed var(--layer-mid);
   border-radius: 50%;
   background: transparent;
-  color: #6d8ba8;
+  color: var(--layer);
   font-family: inherit;
   font-size: 20px;
   font-weight: 300;
   line-height: 1;
   cursor: pointer;
 }
-.sub-add:hover { border-color: #4d7093; color: #3f6280; background: rgba(122, 152, 184, 0.12); }
+.sub-add:hover { border-color: var(--layer); background: var(--layer-bg); }
 
 .sub-head { display: flex; align-items: center; gap: 0; margin-left: -11px; }
 .sub .fold-btn { height: 28px; width: 23px; font-size: 17px; }
 .sub .t-in { font-size: 20px; }
 /* 子项目的内容框：小一点，但也给 4 行 */
-.sub .b-in { font-size: 19px; min-height: 130px; background: #fffdf7; border-color: rgba(122, 152, 184, 0.45); }
+.sub .b-in { font-size: 19px; min-height: 130px; }
 
 .sub-del {
   flex: none;
@@ -214,7 +321,7 @@
 .ss-list:empty { display: none; }
 .ss {
   background: #fdfbff;
-  border: 2px solid rgba(150, 116, 176, 0.85);   /* 紫色：第三层，跟土黄 / 蓝灰错开 */
+  border: 2px solid var(--layer-mid);   /* 跟本层主题色一致 */
   border-radius: 0;
   padding: 0 10px 8px;
   margin-bottom: 8px;
@@ -227,11 +334,9 @@
 .ss .b-in {
   font-size: 17px;
   min-height: 96px;
-  background: #fbf8ff;
-  border-color: rgba(150, 116, 176, 0.45);
 }
 .ss .t-in:focus, .ss .b-in:focus { border-color: rgba(150, 116, 176, 0.9); box-shadow: 0 0 0 3px rgba(150, 116, 176, 0.18); }
-.ss > .b-in {
+.ss > .body-wrap > .b-in {
   display: block;
   width: calc(100% + 20px);
   margin: 0 -10px 0;
@@ -239,7 +344,6 @@
   border-left: 0;
   border-right: 0;
   border-radius: 0;
-  min-height: 96px;
 }
 .ss-del {
   flex: none;

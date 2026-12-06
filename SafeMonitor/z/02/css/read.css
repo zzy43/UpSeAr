@@ -1,0 +1,57 @@
+/* 工作项目（只读）· 补充样式
+   主体样式全部复用 base.css / card.css / attach.css，这里只补只读需要的那一点 */
+
+/* 搜索栏 + 全部收起按钮 放同一行，搜索框收窄给它让位 */
+.side-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.side-top .search {
+  flex: 1;
+  min-width: 0;
+}
+.side-top .fold-all {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0 0 3px;              /* 让 ⌃ / ⌄ 在圆里视觉居中 */
+  border: 2px dashed var(--line-strong);
+  border-radius: 50%;
+  background: #fffdf7;
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.side-top .fold-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 标题：不可编辑，鼠标也别给“能输入”的感觉 */
+.ro-title {
+  cursor: default;
+}
+.ro-title:hover { border-color: transparent; }
+
+/* 正文：不可编辑 */
+.ro-body {
+  cursor: default;
+  user-select: text;          /* 文字仍然可以选中复制 */
+}
+.ro-body:hover { border-color: var(--layer-soft); }
+
+/* 只读页不要编辑页那种 8 行默认高度：按内容来。
+   编辑页里用 Delete 调过行高的，由 read.js 写内联 min-height 覆盖这里。 */
+.proj > .body-wrap > .ro-body { min-height: 56px; }
+.sub  > .body-wrap > .ro-body { min-height: 52px; }
+.ss   > .body-wrap > .ro-body { min-height: 46px; }
+
+/* 只读页里没有这些交互，以防万一 */
+.ro-title input, .ro-body input { display: none; }
