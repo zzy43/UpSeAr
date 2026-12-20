@@ -556,7 +556,20 @@ a.btn {
   color: var(--text-faint);
 }
 
-/* 弹层里「责任人」那行也用格子里的小牌子（样子在表格层，这里只加间距） */
+/* 责任人小牌子（编辑弹层里的那行）：底色由 assigneeStyle() 写在行内 */
+.cell-owner {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--chip-ink);
+}
+
+/* 弹层里「责任人」那行的小牌子：只加间距 */
 .hint .cell-owner {
   margin: 0 4px;
 }
@@ -609,7 +622,7 @@ a.btn {
   overscroll-behavior: contain;
   scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.06s ease;
 }
 
 .hover-tip::-webkit-scrollbar {
@@ -786,12 +799,12 @@ a.btn {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
-html[data-theme="light"] .cell .cell-text,
-html[data-theme="light"] .col-head .ch-day,
-html[data-theme="light"] .col-head .ch-week,
-html[data-theme="light"] .rh-name,
-html[data-theme="light"] .corner-title,
-html[data-theme="light"] .corner-sub {
+.cell .cell-text,
+.col-head .ch-day,
+.col-head .ch-week,
+.rh-name,
+.corner-title,
+.corner-sub {
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 

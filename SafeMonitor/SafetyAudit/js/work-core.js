@@ -30,10 +30,7 @@ window.Work = window.Work || {};
         OSS_SAVE_DEBOUNCE: 800,   // 连续编辑时，停手多少毫秒后上传
         DAYS_BACK: 8,
         DAYS_FORWARD: 15,
-        TODAY_OFFSET_DAYS: 1,
-        COL_WIDTH: 104,
-        ROW_HEAD_WIDTH: 268,
-        ROW_HEIGHT: 62,
+
         MAX_COLUMNS: 400,
         FONT_FAMILY: '',
         FONT_URL: '',
@@ -107,10 +104,8 @@ window.Work = window.Work || {};
         query: '',         // 正在「工作查询」看谁的全部工作，空 = 看表格
         queryFrom: '',     // 查询视图的日期范围（空 = 不限）
         queryTo: '',
-        calendar: null,    // 日历模式：{ y, m }（m 是 0 基的月份；0 月就是 1 月），null = 表格模式
+        calendar: null,    // 日历正在看的月份：{ y, m }（m 是 0 基的月份），永远不为空（没有日期＋×项目表格了）
         cacheOnly: false,  // 现在画的是浏览器里的旧缓存（真数据还没回来），只读
-        blankRow: false,   // 首行要不要留一条「空白行」方便加新工作（**默认关**，用户点开过一次就记住）
-        hideDone: false,   // 要不要把**已完成的工作项目**整行藏起来（工具栏那个「✓ 已完成项」，默认显示）
         keepScroll: null,  // 进查询前的滚动位置，退出时还原（不然会卡在最左边）
         source: 'demo',    // oss | demo | error
         ossError: '',
@@ -553,8 +548,6 @@ window.Work = window.Work || {};
         // （重画两遍也无所谓：这几个 restoreXxx 都是只读 localStorage 的，幂等）
         if (W.restoreView) W.restoreView();
         if (W.restoreFilter) W.restoreFilter();
-        if (W.restoreBlankRow) W.restoreBlankRow();
-        if (W.restoreHideDone) W.restoreHideDone();
 
         // 读进来的数据也先把顺序摆正（没安排项目的提前、按临近日期排、已完成沉底）
         // （这里**不** markChanged：只是把顺序摆正，不必为此写回 OSS，
@@ -843,37 +836,6 @@ window.Work = window.Work || {};
         document.documentElement.style.setProperty('--font', families.join(', '));
     }
 
-    /* ============================== 亮色 / 暗色模式 ============================== */
-
-    let themeMode = 'light';   // 默认亮色模式（每次打开都是亮色）
-
-    const currentTheme = () => themeMode;
-
-    /**
-     * 切换亮/暗：值写在 <html data-theme> 上，样式由 CSS 里的 html[data-theme="light"] 覆盖。
-     *
-     * 2026-10-14 用户要求「默认打开就是亮色」：故意**不把这个选择存到 localStorage** ——
-     * 页面里切暗色只对这一次有效，刷新或下次打开又回到亮色。
-     * （以前存在 'safemonitor:work:theme' 里；真要改回「记住上次」，
-     *   在这里 setItem、initTheme 里再读一次就行。）
-     */
-    function applyTheme(mode) {
-        themeMode = mode === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', themeMode);
-
-        const btn = $('btn-theme');
-        if (btn) {
-            const toLight = themeMode === 'dark';
-            btn.textContent = toLight ? '☀ 亮色' : '☾ 暗色';
-            btn.title = toLight ? '切换到亮色模式' : '切换到暗色模式';
-        }
-    }
-
-    /** 启动时定主题：一律亮色（work.html 里那段内联脚本已经先设过一次，这里只是对齐按钮文案） */
-    function initTheme() {
-        applyTheme('light');
-    }
-
     /* ============================== 挂到命名空间 ============================== */
 
     Object.assign(W, {
@@ -896,7 +858,7 @@ window.Work = window.Work || {};
         canWrite, hasPendingSave, markChanged, scheduleSave, uploadNow, setSaveState,
         // 弹层 / 提示
         openModal, closeModal, isModalOpen, toast,
-        // 字体 / 主题
-        applyFont, currentTheme, applyTheme, initTheme
+        // 字体
+        applyFont
     });
 })(window.Work);

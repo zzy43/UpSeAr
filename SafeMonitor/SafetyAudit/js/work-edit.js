@@ -1,7 +1,7 @@
 /**
  * 工作系统（3/5）编辑层
  * ==================================================================
- * 单元格安排的填写/删除、工作项目的增删改、责任人小牌子拖到格子里。
+ * 日期（日历）上安排的填写/删除、工作项目的增删改、责任人小牌子拖到某天。
  * 依赖 work-core.js（弹层/提示/保存）和 work-board.js（重渲染）。
  */
 
@@ -15,54 +15,6 @@
         assigneeColor, assigneeStyle, assigneeList, pushRoster, defaultChipInk,
         filterList, filterOn, lsGet, lsSet
     } = W;
-
-    /* ============================== 空白行（首行的新工作占位） ============================== */
-
-    /*
-     * 首行永远留一条空的，方便随手加新工作（2026-09-21 用户要求）。
-     *
-     * ⚠ **这条空白行不是 state.data.items 里的东西** —— 它只是渲染时多画的一行
-     *   （work-board.js 的 render），所以不会污染数据、也不会被存到 OSS 上。
-     *   用户真在上面干活了（填名字 / 点格子存内容 / 拖个人上去），
-     *   才在那一刻把它「做实」成一个真的工作项目。
-     *   做实是 unshift 到 items 最前面 —— 所以**做实后它还是第一行**，
-     *   新的空白行自动出现在它上面（这就是用户要的「每次添加了新工作，首行再自动生成新空白」）。
-     */
-    const BLANKROW_KEY = 'safemonitor:work:blankrow';
-
-    /**
-     * 启动时恢复那个开关。
-     * ⚠ **默认是关的**（2026-09-21 用户要求）：首次打开（浏览器里没这个键）不显示空白行，
-     *   只有用户自己点开过一次、把 '1' 写进去之后才默认开着。
-     */
-    function restoreBlankRow() {
-        state.blankRow = lsGet(BLANKROW_KEY) === '1';
-    }
-
-    /**
-     * 工具栏那个按钮的文案跟着开关走。
-     * ⚠ 文案**开/关都一样**，只写「▤ 空白行」—— 2026-09-21 用户要求
-     *   「不要有『空白行 关』这样，直接『空白行』就行了，底色已经做了区分」，
-     *   开关状态靠 `.btn.is-on` 的底色区分（和「▤ 日历模式」那个按钮一个规矩）。
-     */
-    function paintBlankRowBtn() {
-        const btn = $('btn-blankrow');
-        if (!btn) return;
-        btn.classList.toggle('is-on', !!state.blankRow);
-        btn.textContent = '▤ 空白行';
-        btn.title = state.blankRow
-            ? '第一行是留给你填新工作的空白行；点一下可以关掉'
-            : '现在不显示第一行那条空白行；点一下打开';
-    }
-
-    /** 开 / 关空白行 */
-    function toggleBlankRow() {
-        state.blankRow = !state.blankRow;
-        lsSet(BLANKROW_KEY, state.blankRow ? '1' : '0');
-        paintBlankRowBtn();
-        render();
-        toast(state.blankRow ? '已打开：第一行留一条空白行' : '已关闭：第一行不留空白行');
-    }
 
     /**
      * 把空白行做实成一个真的工作项目，返回新项目的 id。
@@ -89,39 +41,6 @@
         const item = findItem(id);
         toast(`已新建「${(item && item.name) || '新工作'}」，接着往里面填就行`);
         return id;
-    }
-
-    /*
-     * 「✓ 已完成项」开关（2026-09-21 用户要求：「工具栏增加一个按钮，实现显示/隐藏 已完成项」）。
-     * 管的是**已完成的工作项目**（整行藏起来，只看还没干完的）——
-     * 已完成的**单条安排**不管，它们留在自己项目的格子里。
-     * 和「空白行」一个规矩：默认是显示的（关），点过一次就记住（localStorage）。
-     */
-    const HIDEDONE_KEY = 'safemonitor:work:hidedone';
-
-    /** 启动时恢复那个开关（默认 false = 显示） */
-    function restoreHideDone() {
-        state.hideDone = lsGet(HIDEDONE_KEY) === '1';
-    }
-
-    /** 按钮文案 + 开关底色（文案开/关都一样，靠 .is-on 区分，和「▤ 空白行」一致） */
-    function paintHideDoneBtn() {
-        const btn = $('btn-hidedone');
-        if (!btn) return;
-        btn.classList.toggle('is-on', !!state.hideDone);
-        btn.textContent = '✓ 已完成项';
-        btn.title = state.hideDone
-            ? '现在把已完成的工作项目整行藏起来了；点一下显示出来'
-            : '点一下把已完成的工作项目藏起来（只看还没干完的）';
-    }
-
-    /** 开 / 关「隐藏已完成项」，重画表格 */
-    function toggleHideDone() {
-        state.hideDone = !state.hideDone;
-        lsSet(HIDEDONE_KEY, state.hideDone ? '1' : '0');
-        paintHideDoneBtn();
-        render();
-        toast(state.hideDone ? '已隐藏已完成的工作项目' : '已显示全部工作项目');
     }
 
     /* ============================== 单元格：某天的安排 ============================== */
@@ -807,7 +726,6 @@
 
         state.query = who;
         state.filter = [];
-        state.calendar = null;   // 日历和查询是两个视图，进查询就退出日历模式
 
         // 记住表格现在的滚动位置（哪一天、滚到第几行），退出查询时原样还原
         state.keepScroll = { left: boardWrap.scrollLeft, top: boardWrap.scrollTop };
@@ -826,7 +744,7 @@
         // 刚进来先滚到最左边、最上面，从头看
         boardWrap.scrollTo({ left: 0, top: 0, behavior: 'auto' });
 
-        toast(`正在看「${who}」的全部工作，点右上角可以返回表格`);
+        toast(`正在看「${who}」的全部工作，点右上角可以返回日历`);
     }
 
     /** 改查询里的日期范围（空字符串 = 不限），改了立刻重列一遍 */
@@ -837,13 +755,13 @@
         boardWrap.scrollTo({ left: 0, top: 0, behavior: 'auto' });
     }
 
-    /** 退出工作查询，回到日历表格 */
+    /** 退出工作查询，回到日历 */
     function clearQuery() {
         if (!state.query) return;
         state.query = '';
         render();
 
-        // 回到表格时把日期位置、上下位置还原到进查询之前，不然会卡在最左边（得拉很久）
+        // 回到日历时把横向位置、上下位置还原到进查询之前，不然会卡在最左边（得拉很久）
         if (state.keepScroll) {
             boardWrap.scrollTo({
                 left: state.keepScroll.left,
@@ -1131,10 +1049,9 @@
         });
 
         /*
-         * 拖到哪儿才算数：表格模式和日历模式都要能接。
-         *   · 表格模式 → `.cell`（格子上就带着 data-item / data-date）：给这一格加人；
-         *   · 日历模式 → `.cal-task`（某天的那一条安排）：给那条安排加人；
-         *   · 日历模式拖到「某一天」的空白处（`.cal-day`）→ 不是给谁加人，
+         * 拖到哪儿才算数（表格模式已删，只剩日历）：
+         *   · `.cal-task`（某天的那一条安排）：给那条安排加人；
+         *   · 拖到「某一天」的空白处（`.cal-day`）→ 不是给谁加人，
          *     而是**新增一条工作**（弹窗让人填内容，责任人位置预填拖的那位），
          *     所以 `.cal-day` 一律返回 item: ''。
          *     2026-10-14 用户要求：一天可以排多条、给同一个人也可以排多条，
@@ -1143,16 +1060,6 @@
          */
         const dropTarget = (node) => {
             if (!node) return null;
-
-            if (!state.calendar) {
-                const cell = node.closest('.cell');
-                if (!cell) return null;
-                return {
-                    el: cell,
-                    item: cell.getAttribute('data-item'),
-                    date: cell.getAttribute('data-date')
-                };
-            }
 
             const task = node.closest('.cal-task');
             if (task) {
@@ -1358,126 +1265,6 @@
         toast(`已删掉 ${dead.length} 个空的工作项目（有安排的项目一个没动）`);
     }
 
-    /* ============================== 拖动行头调整项目顺序 ============================== */
-
-    let dragRowId = null;    // 正在被拖的工作项目 id
-    let rowInsertAt = null;  // { id, after }：松手时插到哪一行的前面/后面
-    let rowMids = null;      // 拖动开始时量好的「每行中线 Y 坐标」：id → mid
-
-    /**
-     * 量一遍每行头的中线位置。
-     * 拖动时每帧调 getBoundingClientRect() 会让浏览器强制重排整张表（几十列 × 十几行），
-     * 手感就是“黏”——所以只在按下那一刻量一次，后面全部用缓存数字比大小。
-     */
-    function measureRowMids() {
-        const map = new Map();
-        board.querySelectorAll('.row-head').forEach((el) => {
-            const r = el.getBoundingClientRect();
-            map.set(el.getAttribute('data-item'), r.top + r.height / 2);
-        });
-        return map;
-    }
-
-    /** 按住行头左侧的把手上下拉，松手就换位置（顺序会一起存到 OSS） */
-    function bindRowDrag() {
-        board.addEventListener('dragstart', (e) => {
-            if (filterOn()) return;   // 只看模式下显示顺序是重排过的，不允许拖
-            const head = e.target.closest('.row-head');
-            // 点在 ✎ / ✕ 按钮上不算拖行
-            if (!head || e.target.closest('[data-act]')) return;
-
-            dragRowId = head.getAttribute('data-item');
-            rowMids = measureRowMids();   // 只在开始拖的时候量一次
-            head.classList.add('is-dragging');
-            if (e.dataTransfer) {
-                e.dataTransfer.effectAllowed = 'move';
-                e.dataTransfer.setData('text/plain', dragRowId);   // Firefox 必须 setData 才允许拖
-            }
-        });
-
-        board.addEventListener('dragover', (e) => {
-            if (!dragRowId) return;
-            const head = e.target.closest('.row-head');
-            if (!head) return;
-
-            e.preventDefault();   // 不 preventDefault 浏览器就不允许放下
-            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-
-            // 光标在上半行 = 插到这行前面，下半行 = 插到后面
-            const id = head.getAttribute('data-item');
-            let mid = rowMids && rowMids.get(id);
-            if (mid == null) {   // 缓存里没有（比如拖动中途表格变了）就现量一次
-                const rect = head.getBoundingClientRect();
-                mid = rect.top + rect.height / 2;
-                if (rowMids) rowMids.set(id, mid);
-            }
-            const after = e.clientY > mid;
-            if (!rowInsertAt || rowInsertAt.id !== id || rowInsertAt.after !== after) {
-                clearRowMark();
-                rowInsertAt = { id, after };
-                head.classList.add(after ? 'is-drop-after' : 'is-drop-before');
-            }
-        });
-
-        board.addEventListener('drop', (e) => {
-            if (!dragRowId || !rowInsertAt) return;
-            e.preventDefault();
-            moveItem(dragRowId, rowInsertAt.id, rowInsertAt.after);
-            endRowDrag();
-        });
-
-        document.addEventListener('dragend', endRowDrag);
-    }
-
-    /** 把所有插入位置标记清掉 */
-    function clearRowMark() {
-        board.querySelectorAll('.row-head.is-drop-before, .row-head.is-drop-after')
-            .forEach((el) => el.classList.remove('is-drop-before', 'is-drop-after'));
-    }
-
-    function endRowDrag() {
-        clearRowMark();
-        board.querySelectorAll('.row-head.is-dragging').forEach((el) => el.classList.remove('is-dragging'));
-        dragRowId = null;
-        rowInsertAt = null;
-        rowMids = null;
-    }
-
-    /** 把 dragId 这一行挪到 targetId 的前面（after=true 则挪到后面） */
-    function moveItem(dragId, targetId, after) {
-        if (dragId === targetId) return;
-
-        const items = state.data.items || [];
-        const from = items.findIndex((i) => i.id === dragId);
-        if (from < 0) return;
-
-        // 拖到最上面那条空白行那里 = 挪到最顶上（空白行的 id 不在 items 里，得特判）
-        const toTop = targetId === W.BLANK_ID;
-        if (!toTop && items.findIndex((i) => i.id === targetId) < 0) return;
-
-        const moved = items.splice(from, 1)[0];
-        let to = toTop ? 0 : items.findIndex((i) => i.id === targetId);   // 拿掉之后重新找位置
-        if (!toTop && after) to += 1;
-        items.splice(to, 0, moved);
-
-        /*
-         * 拖进 / 拖出「置顶区」= 顺手加 / 去置顶（和手机上那种列表一个感觉）。
-         * 置顶区就是数组最前面那 npin 个，所以「落点 < npin」就是在置顶区里面。
-         * （moved 已经从数组里拿掉了，npin 数的是**剩下**的置顶项）
-         */
-        const npin = items.filter((i) => i.pinned).length;
-        // 已完成的项目不给置顶（见 reorder 那段）
-        moved.pinned = !itemFinished(moved) && (toTop || to < npin);
-
-        // ★ 「除非用户手动移动排序」：拖过就打个标记，这一项从此不参与
-        //   「按临近日期自动排序」，就待在用户放的这个位置上（会跟着存进 OSS）
-        moved.manual = true;
-
-        markChanged();
-        render();
-        toast(`已把「${moved.name}」搬到第 ${to + 1} 行${moved.pinned ? '（并置顶）' : ''}`);
-    }
-
     /* ============================== 挂到命名空间 ============================== */
 
     Object.assign(W, {
@@ -1487,10 +1274,8 @@
         restoreFilter, rememberFilter,
         removeAssignee, setQuery, clearQuery, setQueryRange,
         assignTo, clearAssignee, bindAssigneeDrag,
-        bindRowDrag, moveItem,
         openItemEditor, deleteItem, cleanEmptyItems, placeItem, pinnedCount, togglePin,
         itemFinished, nextDateOf, reorder,
-        resolveItemId, materializeBlank, restoreBlankRow, toggleBlankRow, paintBlankRowBtn,
-        restoreHideDone, toggleHideDone, paintHideDoneBtn
+        resolveItemId, materializeBlank
     });
 })(window.Work);

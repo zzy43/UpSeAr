@@ -2,7 +2,8 @@
  * 工作系统样式 · 日历模式
  * ==================================================================
  * 只在「▤ 日历模式」下生效：表格容器 .board 会多一个 .is-calendar，
- * 里面画的是月历（.cal-*）。表格模式的样式在 work-board.css，互不影响。
+ * 里面画的是月历（.cal-*）—— 现在是页面唯一视图（表格已删）。
+ * 底板 / 查询视图的样式在 work-board.css。
  * 亮色模式的覆盖写在 work-light.css 最后一节。
  * ==================================================================
  */
@@ -81,7 +82,7 @@
 }
 
 /* ================================
-   ② 顶部：年月 + 翻月 + 返回
+   ② 顶部：年月 + 翻月
    ================================ */
 .cal-head {
   display: flex;
@@ -103,20 +104,14 @@
   gap: 6px;
 }
 
-.cal-tools {
-  margin-left: auto;
-  display: flex;
-  gap: 8px;
-}
-
 /*
- * 横向滚动时，上面这两行（年月/翻月/返回表格、本月统计）**不跟着左右动**，
+ * 横向滚动时，上面这两行（年月/翻月、本月统计）**不跟着左右动**，
  * 贴在可视区左边不动；下面三栏月历自己滚。
  *
  * 注意宽度不能写 100% —— 那等于整个月历的宽度（三栏约 2900px），
  * 元素跟着一起变宽就起不到「贴住」的作用了；这里用视口宽度算，
  * 留 14px 左右内边距（和 .board 的 padding 对齐），右边多留点余量
- * 免得碰上竖向滚动条时「← 返回表格」被切掉。
+ * 免得碰上竖向滚动条时右边的翻月按钮被切掉。
  */
 .board.is-calendar .cal-head,
 .board.is-calendar .cal-sum {
@@ -273,42 +268,6 @@
   color: #ffc46b;
 }
 
-/* 日期右上角的「＋」：平时半透明（一直能点），鼠标移到这一格就完全显出来。
-   注意别改成 opacity:0 + pointer-events:none —— 那样得先精准悬停到格子才点得到，
-   日历上每天都要用这个按钮，藏起来反而难按 */
-.cal-add {
-  /* 钉在格子右上角：不跟日期数字抢宽度（见 .cal-day 上的 position: relative） */
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  width: 19px;
-  height: 19px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 5px;
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--text-dim);
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.45;
-  transition: opacity 0.15s ease, color 0.12s ease, border-color 0.12s ease;
-}
-
-.cal-day:hover .cal-add,
-.cal-add:hover,
-.cal-add:focus-visible {
-  opacity: 1;
-}
-
-.cal-add:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 /* 格子里的安排：一格只显示「责任人」，做成带底色的一个字（朱震宇 → 朱）。
    内容、项目名、附件都收进 title 悬浮提示里，鼠标停一下就看得见 */
 .cal-tasks {
@@ -391,11 +350,16 @@
 }
 
 /* ---- 拖着责任人名字经过日历格子 / 某条安排时高亮，明确告诉用户可以松手 ----
-   （高亮的那一整天或那一条具体的安排，逻辑在 work-edit.js 的 bindAssigneeDrag） */
+   （高亮的那一整天或那一条具体的安排，逻辑在 work-edit.js 的 bindAssigneeDrag） ---- */
 .cal-day.is-drop-target,
 .cal-task.is-drop-target {
   outline: 2px dashed var(--accent);
   outline-offset: -3px;
+}
+
+/* 正被拖着走的安排（拖动改成别的日期）：压淡一点，看着像被拎起来了 */
+.cal-task.is-dragging {
+  opacity: 0.4;
 }
 
 /* 「只看某个人」时：不是他的安排在 js/work-calendar.js 里就没画进来，

@@ -1,27 +1,21 @@
 <!DOCTYPE html>
 <!--
-  工作系统 - 按「日期 × 工作项目」排期的任务矩阵
+  工作系统 - 月历排期（只有日历模式 + 亮色）
   · 从轮播页点击当前主题的信息面板进入，URL 参数带上海报、主题、标题
   · 数据从阿里云 OSS 上的 JSON 读取，页面上的改动会自动传回 OSS
 -->
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f1114">
+  <meta name="theme-color" content="#f0e8d5">
   <title>工作系统</title>
-  <!-- 样式按功能拆分：基础层 / 表格层 / 日历模式 / 组件层 / 亮色模式 -->
+  <!-- 样式按功能拆分：基础层 / 查询层 / 日历模式 / 组件层 / 亮色 -->
   <link rel="stylesheet" href="css/work-base.css">
   <link rel="stylesheet" href="css/work-board.css">
   <link rel="stylesheet" href="css/work-calendar.css">
   <link rel="stylesheet" href="css/work-parts.css">
   <link rel="stylesheet" href="css/work-light.css">
-  <script>
-    // 每次打开都是亮色（2026-10-14 用户要求「默认打开就是亮色」）：
-    // 不再记住上次选的暗色 —— 页面里切暗色只对这一次有效，刷新/下次打开还是亮色。
-    // 写在 <html> 上、放在 <link> 之前，避免首屏先闪一下。
-    document.documentElement.setAttribute('data-theme', 'light');
-  </script>
 </head>
 <body>
   <!-- 海报背景：由 URL 参数 poster 传入，沿用轮播页当前主题的海报 -->
@@ -53,11 +47,7 @@
         <span class="badge" id="source-badge">加载中…</span>
         <span class="badge save-state" id="save-state" hidden></span>
         <button class="btn primary" id="btn-today">◎ 回到今天</button>
-        <button class="btn" id="btn-calendar">▤ 日历模式</button>
-        <button class="btn" id="btn-blankrow">▤ 空白行</button>
-        <button class="btn" id="btn-hidedone">✓ 已完成项</button>
         <button class="btn" id="btn-assignee">👤 责任人</button>
-        <button class="btn" id="btn-theme" title="切换亮色模式">☀ 亮色</button>
         <a class="btn" id="btn-home" href="../index.html" title="回到轮播首页">⌂ 返回首页</a>
 
         <!-- 低频操作（新增项目 / 导入导出 / 重新载入）收进这个「⋯」里，
@@ -81,7 +71,7 @@
     </div>
   </header>
 
-  <!-- 表格本体：日期为列，工作项目为行，横向滚动，自动停在今天 -->
+  <!-- 日历本体：月历三栏，横向滚动，自动停在今天所在的那个月 -->
   <main class="board-wrap" id="board-wrap">
     <div class="board" id="board"></div>
   </main>
@@ -109,7 +99,7 @@
   <!-- 鼠标停在图片附件链接上浮出来的图片预览 -->
   <div class="image-tip" id="image-tip" hidden><img id="image-tip-img" alt=""></div>
 
-  <!-- 逻辑按功能拆分：节假日数据 / 配置 / 基础层 / 表格层 / 编辑层 / 数据进出层 / 日历模式 / 启动
+  <!-- 逻辑按功能拆分：节假日数据 / 配置 / 基础层 / 视图层 / 编辑层 / 数据进出层 / 日历模式 / 启动
        （顺序不能乱：日历模式要在启动之前挂好） -->
   <script src="js/work-holidays.js"></script>
   <script src="js/work-config.js"></script>

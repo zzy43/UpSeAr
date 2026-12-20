@@ -7,12 +7,13 @@
  *
  * 依赖：
  *   · work-core.js   —— 状态、工具函数、弹层、轻提示
- *   · work-board.js  —— render()（表格层会按 state.calendar 走到这里）
+ *   · work-board.js  —— render()（就是按 state.calendar 走到这里）
  *   · work-edit.js   —— openTaskEditor()（点一条安排改它）
  *   · work-holidays.js —— 节假日数据 window.WORK_HOLIDAYS
  *
- * 三个视图的优先级（见 work-board.js 的 render）：
- *   工作查询（state.query） > 日历模式（state.calendar） > 日期 × 项目表格
+ * 视图的优先级（见 work-board.js 的 render）：
+ *   工作查询（state.query） > 月历（state.calendar）
+ * 已经是页面上唯一的视图了（原有的「日期 × 项目表格」已删）。
  * ==================================================================
  */
 
@@ -22,8 +23,8 @@
     const {
         $, esc, pad, fmtDate, parseDate, addDays, isWeekend,
         state, TODAY, board, boardWrap, lsGet, lsSet,
-        toast, openModal, closeModal, openTaskEditor, render,
-        assigneeColor, assigneeShort, assigneeStyle, BLANK_ID,
+        toast, markChanged, openModal, closeModal, openTaskEditor, render,
+        assigneeColor, assigneeShort, assigneeStyle,
         filterOn, filterHit, filterText
     } = W;
 
@@ -144,7 +145,7 @@
         )).join('');
 
         return `<button class="cal-task" data-item="${esc(t.item)}" data-date="${t.date}"
-            data-state="${st.join(' ')}"
+            data-state="${st.join(' ')}" draggable="true"
             >${badges || '<span class="cal-owner is-none">？</span>'}</button>`;
     }
 
@@ -175,12 +176,9 @@
 
         const tasks = byDate.get(date) || [];
 
-        // 三栏并列后格子只有 ~55px 宽，所以节日再单独占一行，
-        // 「＋」用绝对定位钉在右上角 —— 它们都不跟日期数字抢宽度，再窄也挤不出来
+        // 三栏并列后格子只有 ~55px 宽，所以节日再单独占一行（不跟日期数字抢宽度，再窄也挤不出来）
         return `<div class="cal-day" data-date="${date}" data-state="${st.join(' ')}">
             <span class="cal-num">${d.getDate()}</span>
-            <button class="cal-add" data-cal-act="add" data-date="${date}"
-                    title="新建一项工作，排到这天">＋</button>
             ${holNote ? `<div class="cal-hol"
                 title="${off ? '法定节假日：放假' : '调休上班（这天要上班）'}">${holNote}</div>` : ''}
             <div class="cal-tasks">${tasks.length ? tasks.map(taskHtml).join('') : ''}</div>
@@ -265,9 +263,6 @@
                     <button class="btn ghost" data-cal="next"
                             title="下一个月">${nextM.getMonth() + 1} 月 ›</button>
                 </div>
-                <div class="cal-tools">
-                    <button class="btn" data-cal="close">← 返回表格</button>
-                </div>
             </div>
 
             <p class="cal-sum">${filterOn() ? `只看 <b>${esc(filterText())}</b>（别人的安排已隐藏） · ` : ''}本月 <b>${mine.length}</b> 条安排 ·
@@ -286,27 +281,8 @@
     /* ============================== 给某天排活 ============================== */
 
     /**
-     * 日历里给某天加工作。
+     * 日历里给某天加工作（现在只能拖名字到那一天，走 work-edit.js 的 bindAssigneeDrag）。
      *
-     * 2026-09-21 用户要求：**默认自动新建一个工作项目**，然后直接进那个「填安排」弹层
-     * （和表格模式一样的输入框）—— 不再每次都先弹一个项目列表让人选。
-     *
-     * 实现上就是拿**首行那条空白行的假 id**（BLANK_ID）去开弹层：
-     *   · 名字/标题显示成「新工作」；
-     *   · 点保存的那一刻才真建项目（`upsertTask` → `resolveItemId`），
-     *     自动起名「工作A001」这种编号；
-     *   · **点了取消就什么也不建** —— 不会白留一条空项目。
-     * 跟表格模式里「点首行空白行的格子」走的是同一条路，两边行为完全一致。
-     *
-     * 想挂到**已有**项目上：进那条安排的编辑弹层里改项目；或者切到表格模式拖到那一格上。
-     * （拖名字到某天的空白处现在也是走这里 —— openTaskEditor 会先把责任人预填好，
-     *   见 work-edit.js 的 bindAssigneeDrag。）
-     */
-    function addItemFor(date) {
-        openTaskEditor(BLANK_ID, date);
-    }
-
-    /**
      * 日历里给某天加安排：先选一个工作项目（安排必须挂在某个项目下），
      * 选完再打开原来那个「填安排」弹层，流程和表格里点格子一样。
      *
@@ -357,71 +333,111 @@
         });
     }
 
-    /* ============================== 进出日历模式 ============================== */
+    /* ============================== 拖动安排换日期 ============================== */
 
-    /** 工具栏那个按钮的文案跟着模式变 */
-    function paintBtn() {
-        const btn = $('btn-calendar');
-        if (!btn) return;
-        btn.textContent = state.calendar ? '▦ 表格模式' : '▤ 日历模式';
-        btn.title = state.calendar
-            ? '切回「日期 × 工作项目」的表格'
-            : '用月历看这些安排（标出法定节假日和调休上班）';
-        btn.classList.toggle('is-on', !!state.calendar);
+    /**
+     * 把日历里的某条安排拖到别的日期 = 改期（只改 date，别的一个字都不动）。
+     *
+     * ⚠ 拖拽事件跟 work-edit.js 的 bindAssigneeDrag（拖责任人名字排活）都绑在 #board 上，
+     *   两边靠各自的变量互斥：这里只认自己的 dragTask，那边只认 dragAssignee。
+     */
+    function bindCalendarTaskDrag() {
+        let dragTask = null;   // 正在拖的那条：{ item, date }
+        let markEl = null;     // 现在高亮着的日期格
+
+        const clearMark = () => {
+            if (markEl) markEl.classList.remove('is-drop-target');
+            markEl = null;
+        };
+
+        board.addEventListener('dragstart', (e) => {
+            if (!state.calendar) return;
+            const btn = e.target.closest('.cal-task');
+            if (!btn) return;
+
+            dragTask = {
+                item: btn.getAttribute('data-item'),
+                date: btn.getAttribute('data-date')
+            };
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', `cal-task|${dragTask.item}|${dragTask.date}`);
+            }
+            btn.classList.add('is-dragging');
+        });
+
+        document.addEventListener('dragend', () => {
+            board.querySelectorAll('.cal-task.is-dragging').forEach((el) => el.classList.remove('is-dragging'));
+            clearMark();
+            dragTask = null;
+        });
+
+        board.addEventListener('dragover', (e) => {
+            if (!dragTask) return;
+            const day = e.target.closest('.cal-day');
+            if (!day) return;
+            if (!day.getAttribute('data-date')) return;   // 月初 / 月末的空白占位格
+
+            e.preventDefault();           // 不 preventDefault 浏览器不允许放下
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+            if (day !== markEl) {
+                clearMark();
+                day.classList.add('is-drop-target');
+                markEl = day;
+            }
+        });
+
+        board.addEventListener('drop', (e) => {
+            if (!dragTask) return;
+            const day = e.target.closest('.cal-day');
+            if (!day) return;
+            e.preventDefault();
+
+            const to = day.getAttribute('data-date');
+            const from = dragTask;
+            dragTask = null;
+            clearMark();
+            if (!to || to === from.date) return;   // 落回同一天 = 没动
+
+            moveTaskTo(from.item, from.date, to);
+        });
     }
 
-    function openCalendar() {
-        // 日历和「工作查询」是两种视图，进日历先把查询收起来
-        if (state.query) W.clearQuery();
+    /** 把 (item, fromDate) 那条安排挪到 toDate；目标那天已经有同一个项目的安排就不动 */
+    function moveTaskTo(itemId, fromDate, toDate) {
+        const tasks = state.data.tasks || [];
+        const task = tasks.find((t) => t.item === itemId && t.date === fromDate);
+        if (!task) return;
 
-        month();          // 保证有当前月份
+        if (tasks.some((t) => t.item === itemId && t.date === toDate)) {
+            toast('那天已经有这个工作项目了，没动');
+            return;
+        }
+
+        task.date = toDate;
+        markChanged();      // 自动传回 OSS
         render();
-        boardWrap.scrollTo({ top: 0, behavior: 'auto' });
-        focusCurrentMonth('auto');
-        paintBtn();
-        // 原来这里会弹一条「日历模式：点一条安排可以改…」的说明，
-        // 2026-09-21 用户要求取消（每次进日历都弹，烦）。要恢复就加回：
-        //   toast('日历模式：点一条安排可以改，点日期右上角「＋」给这天排活');
-    }
-
-    function closeCalendar() {
-        if (!state.calendar) return;
-        state.calendar = null;
-        render();
-        paintBtn();
-        W.scrollToToday('auto');   // 回表格时重新停在今天
-    }
-
-    function toggleCalendar() {
-        if (state.calendar) closeCalendar();
-        else openCalendar();
+        toast(`已挪到 ${toDate}`);
     }
 
     /* ============================== 点击分发 ============================== */
 
     /**
      * 日历上的点击都走这里（绑在 #board 上）。
-     * 不在日历模式时直接返回，表格那套点击逻辑在 work-main.js 里，互不干扰。
+     * 不在日历视图时直接返回（比如正在「工作查询」）。
      */
     function bindCalendar() {
         board.addEventListener('click', (e) => {
             if (!state.calendar) return;
 
-            // 上一个 / 下一个 / 今天 / 返回表格
+            // 上一个 / 下一个 / 今天
             const nav = e.target.closest('[data-cal]');
             if (nav) {
                 const act = nav.getAttribute('data-cal');
                 if (act === 'prev') shift(-1);
                 else if (act === 'next') shift(1);
                 else if (act === 'today') toToday();
-                else if (act === 'close') closeCalendar();
-                return;
-            }
-
-            // 日期右上角的「＋」：新建一项工作排到这天（直接进填安排弹层）
-            const add = e.target.closest('[data-cal-act="add"]');
-            if (add) {
-                addItemFor(add.getAttribute('data-date'));
                 return;
             }
 
@@ -434,8 +450,8 @@
 
         // 悬浮看「这个人这天要干什么」（小窗那一套）
         bindCalendarTip();
-
-        paintBtn();
+        // 拖动安排到别的日期（改期）
+        bindCalendarTaskDrag();
     }
 
     /* ============================== 悬浮看「他要干的活」 ============================== */
@@ -461,11 +477,9 @@
 
         const TIP_W = Math.min(380, window.innerWidth - 24);   // 最大宽度（内容短时比这窄）
         let current = null;        // 现在浮着小窗的那条安排
-        let showTimer = null;
         let hideTimer = null;
 
         const hideNow = () => {
-            clearTimeout(showTimer);
             clearTimeout(hideTimer);
             current = null;
             tip.classList.remove('show');
@@ -475,15 +489,14 @@
         // 鼠标从小窗挪回安排上中间会先离开一次，所以延迟一点再收；
         // 真到时间了，鼠标还停在小窗或原来那条安排上就不收
         const hideSoon = () => {
-            if (!state.calendar) return;      // 表格模式的小窗不归这里管
-            clearTimeout(showTimer);
+            if (!state.calendar) return;      // 不是日历视图（比如工作查询）时小窗不归这里管
             clearTimeout(hideTimer);
             hideTimer = setTimeout(() => {
                 const overTip = !tip.hidden && tip.matches(':hover');
                 const overTask = current && current.matches(':hover');
                 if (overTip || overTask) return;
                 hideNow();
-            }, 300);
+            }, 220);
         };
 
         /** 日期 + 项目 id 就是主键，和表格模式找 task 的方式一致 */
@@ -521,16 +534,42 @@
             tip.style.top = '0px';
             tip.hidden = false;
 
-            // 先量尺寸（宽度也得量，量出来才知道实际多宽），再决定浮在上面还是下面、贴不贴边
+            /*
+             * 定位：**绝不能盖住鼠标底下这个姓名牌** —— 盖住了鼠标就落到小窗上，
+             * 点不到这条安排（内容一多、小窗很高时就会这样，2026-12-20 用户提的）。
+             * 做法：先量内容自然高度（把上次写的内联 maxHeight 清掉，让 CSS 的 72vh 生效），
+             * 再看上 / 下哪边放得下；两边都放不下就**把小窗压矮**（里面照旧能滚），
+             * 而不是像以前那样硬夹到 top:8、把整条安排压在下面。
+             */
             const rect = btn.getBoundingClientRect();
-            const h = tip.offsetHeight;
+            const GAP = 10;      // 小窗和姓名牌之间留的缝
+            const EDGE = 8;      // 离窗口边缘至少留这么多
+            tip.style.maxHeight = '';
             const w = tip.offsetWidth;
-            const left = Math.max(8, Math.min(rect.left - 20, window.innerWidth - w - 12));
-            let top = rect.top - h - 10;
-            if (top < 8) top = Math.min(rect.bottom + 10, window.innerHeight - h - 8);
+            const natural = tip.offsetHeight;
+            const availTop = Math.max(0, rect.top - GAP - EDGE);                 // 上方可用高度
+            const availBottom = Math.max(0, window.innerHeight - rect.bottom - GAP - EDGE);  // 下方可用高度
 
+            let maxH;
+            let top;
+            if (natural <= availTop) {              // 上面放得下
+                maxH = natural;
+                top = rect.top - GAP - natural;
+            } else if (natural <= availBottom) {    // 下面放得下
+                maxH = natural;
+                top = rect.bottom + GAP;
+            } else if (availTop >= availBottom) {   // 都放不下：取空间大的一边，压矮
+                maxH = availTop;
+                top = rect.top - GAP - maxH;
+            } else {
+                maxH = availBottom;
+                top = rect.bottom + GAP;
+            }
+            tip.style.maxHeight = `${maxH}px`;
+
+            const left = Math.max(8, Math.min(rect.left - 20, window.innerWidth - w - 12));
             tip.style.left = `${left}px`;
-            tip.style.top = `${Math.max(8, top)}px`;
+            tip.style.top = `${Math.max(EDGE, top)}px`;
             tip.classList.add('show');
         };
 
@@ -541,9 +580,23 @@
             if (!tip.hidden && tip.matches(':hover')) return;
 
             const btn = e.target.closest('.cal-task');
-            if (btn === current) return;      // 在同一条安排里挪动不用重建
 
-            // ⚠ 这里用 hideSoon（延迟 300ms）而不是 hideNow：
+            if (btn === current) {
+                /*
+                 * 还在同一条安排上。
+                 * ⚠ 以前这里直接 return —— 但要是刚才鼠标晃出去了一下（hideSoon 把待显示的
+                 *   定时器取消了），再回到同一条安排时就什么也不会发生，小窗会「有时候弹不出来」。
+                 *   所以没在显示就补一次。
+                 */
+                if (btn && !tip.classList.contains('show')) {
+                    clearTimeout(hideTimer);
+                    const sameTask = findTask(btn);
+                    if (sameTask) show(btn, sameTask);
+                }
+                return;
+            }
+
+            // ⚠ 这里用 hideSoon（延迟收）而不是 hideNow：
             //   小窗和格子之间有 10px 缝，鼠标从牌子挪到小窗上要路过其他格子，
             //   立刻收掉的话就永远够不到小窗上的滚动条。
             //   下面的 show() 会把排着的「收掉」取消掉
@@ -555,9 +608,7 @@
             if (!task) return;
 
             current = btn;
-            showTimer = setTimeout(() => {
-                if (current === btn) show(btn, task);
-            }, 180);
+            show(btn, task);      // 立即显示（原来还挂着 180ms 延迟，用户说「弹得慢」）
         });
 
         board.addEventListener('mouseout', (e) => {
@@ -572,7 +623,6 @@
         // 鼠标停在小窗里：别收（内容长了还能滚着看）
         tip.addEventListener('mouseenter', () => {
             if (!state.calendar) return;
-            clearTimeout(showTimer);
             clearTimeout(hideTimer);
         });
         tip.addEventListener('mouseleave', hideSoon);
@@ -582,8 +632,7 @@
 
     Object.assign(W, {
         holidayOf, calendarHtml, bindCalendar, pickItemFor,
-        openCalendar, closeCalendar, toggleCalendar,
-        calShift: shift, calToToday: toToday, paintCalendarBtn: paintBtn,
+        calShift: shift, calToToday: toToday,
         calFocusMonth: focusCurrentMonth,
         restoreView
     });
