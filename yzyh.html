@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>加强着陆技能应知应会知识点（80题）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+         background: #f5f6f7; color: #222;
+         font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+         font-size: 16px; line-height: 1.75; word-break: break-word; }
+  .top { position: sticky; top: 0; z-index: 10; margin: -12px -12px 10px;
+         padding: 10px 12px 8px; background: #fff;
+         border-bottom: 1px solid #e2e2e2; }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  .sub { color: #888; font-size: 12px; margin-bottom: 8px; }
+  .bar { display: flex; gap: 8px; }
+  .bar button { flex: 1; padding: 10px 8px; border: 1px solid #ccc; background: #fff;
+                border-radius: 6px; cursor: pointer; font-size: 14px; color: #333; }
+  .bar button:active { background: #eef5ff; border-color: #1a6fd4; }
+  .card { background: #fff; border: 1px solid #e2e2e2; border-radius: 8px;
+          padding: 12px; margin-bottom: 10px; cursor: pointer; }
+  .card:active { border-color: #b9cfe8; }
+  .q { font-weight: 600; }
+  .no { display: inline-block; min-width: 56px; color: #1a6fd4; font-weight: 700; }
+  .arrow { float: right; color: #bbb; font-size: 13px; margin-left: 8px; }
+  .card.open .arrow { transform: rotate(180deg); }
+  .a { display: none; margin-top: 10px; padding: 10px 12px; background: #f7f9fb;
+       border-left: 3px solid #1a6fd4; border-radius: 3px; color: #333;
+       font-size: 15px; line-height: 1.8; }
+  .card.open .a { display: block; }
+  .src { display: inline-block; color: #999; font-size: 12px; margin-top: 6px; }
+  @media (min-width: 720px) {
+    body { max-width: 760px; margin: 0 auto; padding-top: 20px; }
+    .top { margin: -20px 0 14px; padding: 14px 0 10px; background: transparent;
+           border-bottom: none; position: static; }
+    .bar button { flex: none; min-width: 110px; }
+    body { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>着陆应知应会</h1>
+  
+  <div class="bar">
+    <button onclick="toggleAll(true)">全部显示</button>
+    <button onclick="toggleAll(false)">全部隐藏</button>
+  </div>
+</div>
+<div id="list">
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 1 题</span>本通告的背景和依据是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）背景：近年来公司安全形势有所下滑、航班量急剧下降导致机组操纵能力技能下降；为保障安全重申稳定进近要求，并对原《关于防止不稳定进近复飞的技术通告》进行修订。<br>（2）依据：B757&amp;B767 标准操作程序、B757&amp;B767 飞行机组训练手册 FCTM、稳定进近（OSB-2024-04）、运行手册。 <span class="src">【出处】§一、§二</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 2 题</span>稳定进近的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">指在到达最低稳定高（或之前），飞行员建立并保持恒定的下滑角度飞向着陆跑道接地带的过程；建立稳定进近的必要条件是符合公司 SOP 规定的相应标准。 <span class="src">【出处】§四 1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 3 题</span>最低稳定高的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）指在机场标高 1000 英尺（仪表气象条件 IMC）或 500 英尺（目视气象条件 VMC）以上的高。<br>（2）注：最低稳定高的标准仅与气象条件相关，与飞行规则（IFR/VFR）无关。 <span class="src">【出处】§四 1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 4 题</span>什么是 VMC 和 IMC？VMC 最低标准是多少？两者与 IFR/VFR 有何关系？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）VMC（目视气象条件，Visual Meteorological Conditions）：能见度、云底高和云量达到或优于规定最低标准，可以按目视飞行规则（VFR）飞行的气象条件。<br>（2）IMC（仪表气象条件，Instrument Meteorological Conditions）：能见度、云底高低于目视气象条件最低标准，必须按仪表飞行规则（IFR）依靠仪表飞行的气象条件。<br>（3）关系：VMC/IMC 描述的是气象条件，IFR/VFR 描述的是飞行规则，二者相关但不等同；最低稳定高的标准只与气象条件（VMC/IMC）相关，与飞行规则（IFR/VFR）无关。<br>（4）VMC 最低标准（能见度与离云距离）见下表：飞行条件 能见度 离云距离修正海平面气压高度 3000 米（含）以上不小于 8000 米 水平不小于 1500 米，垂直不小于300 米修正海平面气压高度 3000 米以下 不小于 5000 米 水平不小于 1500 米，垂直不小于300 米运输机场空域外，900 米（含）以下或离地 300 米（含）以下（以高者为准），云体之外能目视地面不小于 1600 米 —运输机场空域内 3000 米以下，经ATC 许可且云下能见1600 米 — <span class="src">【出处】§四 1 注（术语补充，参照 CCAR-91）；VMC 最低标准表</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 5 题</span>稳定进近的特征是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">保持稳定的进近速度、下降率、垂直飞行航迹和形态，直至起始着陆动作。 <span class="src">【出处】§四 1 注</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 6 题</span>稳定进近的标准是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）除目视盘旋进近外，IMC 下机场标高 1000 英尺（含）以上建立稳定进近，VMC 下机场标高 500 英尺（含）以上建立稳定进近；目视盘旋进近应在机场标高 300 英尺（含）以上建立稳定进近。<br>（2）除目视盘旋以外所有进近应在高于机场标高 1000 英尺（含）以上建立稳定进近。 <span class="src">【出处】§四 2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 7 题</span>稳定进近的要素包括哪些？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）所有简令和着陆检查已完成；（2）飞机在正确航径上，只需很小航向和姿态改变即可保持；（3）飞机处于正确着陆形态；<br>（4）速度在 Vapp-5 和 Vapp+10 之间；（5）推力调定适合所选着陆形态并在允许范围内；<br>（6）特定进近类型：Ⅰ类仪表进近必须保证航道和下滑道在一点内，Ⅱ类仪表进近必须保证航道在扩展范围内；<br>（7）特殊进近类型或场景需偏离要素时（如特定 RNP AR 或非精密进近对正五边高度低于最低稳定高、风向风速不稳定可能使用大下降率等），应做额外的特殊简令。 <span class="src">【出处】§四 3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 8 题</span>导致不稳定进近的因素有哪些？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）机组疲劳；进场能量大（速度过快或高度过高）；进近准备不充分（临时更换进场/跑道、仪表进近变更目视）；工作负荷管理或任务分配不当失去监控；<br>（2）对五边风或气流变化了解不充分；未正确掌握减速性能；未能识别偏差/偏差提醒或标准喊话缺失；长时间使用减速板慢车推力人工飞行失去监控；<br>（3）截获最后进近航道时坡度过大的；目视错觉等。 <span class="src">【出处】§四（可能导致不稳定进近的因素）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 9 题</span>良好的工作负荷管理要求严格执行什么政策？应避免哪些行为？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）严格执行静谧驾驶舱政策。<br>（2）避免：过晚执行下降和进近简令；不必要的无线电通讯；不必要的操作动作；缺少对任务的规划；PF 和 PM 同时丢失对飞机飞行状态的监控；不必要的时间压力等。<br>（3）遭遇非预期管制指令、气象变化、飞机故障时，可考虑终止进近、加入等待、重新规划进近策略主动缓解工作负荷。 <span class="src">【出处】§四 4 2）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 10 题</span>预判不能在最低稳定高建立稳定进近时，可采取哪些修正措施？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）使用减速板、提前放轮或建立着陆构型；延迟进近（如增加三边距离）等。<br>（2）如达到最低稳定高时未能满足稳定进近标准，或在最低稳定高后不能持续保持稳定进近，机组应果断执行复飞程序，最大限度保证飞行安全。 <span class="src">【出处】§四 4 3）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 11 题</span>本技术通告何时生效、何时废止？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">自发布即日起按要求执行，直至新的 SOP 发布后废止；原技术通告 YTO-FTNA-013[2023]《关于防止不稳定进近复飞的技术通告》即日起废止。 <span class="src">【出处】§六</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 12 题</span>本通告的背景和目的是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）分析近十年不安全事件：飞行机组不能正确识别着陆跑道的目视参考，低于下滑剖面，在 DA(H)或 MDA(H)及以下未及时复飞，造成跑道外接地事件时有发生。<br>（2）目的：有效防范和化解进近阶段此类可控飞行撞地（CFIT）风险。 <span class="src">【出处】§1 背景和目的</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 13 题</span>本通告的适用范围是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">适用于所有按 CCAR-121 部、CCAR-135 部运行的飞行机组，在国内实施除Ⅱ类/Ⅲ类盲降进近以外的仪表进近程序。 <span class="src">【出处】§2 适用范围</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 14 题</span>决断高度(DA)/决断高(DH)的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">在精密进近中规定的一个高度或高，在这个高度或高，如果不能建立继续进近所需的目视参考，则必须开始复飞。 <span class="src">【出处】§4 定义</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 15 题</span>最低下降高度(MDA)/最低下降高(MDH)的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">在非精密进近或盘旋进近中，如果没有取得所需的目视参考，不得下降至该高度/高以下。 <span class="src">【出处】§4 定义</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 16 题</span>所需目视参考的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）飞行员应该看到目视助航设施的一部分或进近区的一部分，并有充分时间让飞行员评估航空器相对于预定飞行航径的位置和位置变化率。<br>（2）在盘旋进近中，所需的目视参考是跑道周围的物体。 <span class="src">【出处】§4 定义</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 17 题</span>除Ⅱ、Ⅲ类进近外，驾驶员至少应清楚看到和辨认计划着陆跑道的哪 10 项 目视参考之一？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）进近灯光系统（若仅用进近灯光作参考，须同时清楚看到并辨认红色终端横排灯或红色侧排灯，否则不得下降到接地区标高 100 英尺以下）；<br>（2）跑道入口；（3）跑道入口标志；（4）跑道入口灯；（5）跑道端识别灯；<br>（6）目视进近下滑道指示灯；（7）接地区或接地区标志；（8）接地区灯；<br>（9）跑道或跑道标志；（10）跑道灯。 <span class="src">【出处】§5.1（CCAR121.667、CCAR91.175）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 18 题</span>红色终端横排灯和红色侧排灯在国内运行中有何注意事项？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）红色终端横排灯仅国外部分机场存在，飞行员国内运行时不用考虑。<br>（2）红色侧排灯（也称侧边短排灯）为三个一组的红色灯光，由距跑道头 300 米开始，沿跑道中心延长线两侧按每 30 米一组、共 9 组均匀排列。 <span class="src">【出处】§5.1 注 1、注 2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 19 题</span>国内进近灯光系统分为哪三种？各自用途是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）SALS（简易进近灯光系统）：一般用于非精密进近，国内常见为简易 B 型；<br>（2）PALS CAT I（精密进近灯光系统Ⅰ类）：一般用于Ⅰ类盲降进近；<br>（3）PALS CAT II/III：一般用于Ⅱ、Ⅲ类盲降进近，此类跑道会安装侧边短排灯，但可能仅在机场实施低能见运行时打开。 <span class="src">【出处】§5.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 20 题</span>在 DA(H)或 MDA(H)看到什么后可以下降到该高度以下？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">看到进近灯光，或 5.1 中（2）至（10）所列的目视参考之一，即可下降到 DA(H)或MDA(H)以下。 <span class="src">【出处】§5.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 21 题</span>对于仅安装 SALS 和 PALS(CAT I)灯光系统的跑道，在距接地区标高 30 米 （100 英尺）时有何要求？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">必须看到 5.1 中（2）至（10）所列的目视参考之一，才可继续下降至 30 米（100 英尺）以下，否则必须复飞。 <span class="src">【出处】§5.4</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 22 题</span>对于安装了 PALS(CAT II/III)灯光系统的跑道，在距接地区标高 30 米（100 英尺）时有何要求？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">如不能看到 5.1 中（2）至（10）所列的目视参考之一，则必须在看见红色侧排灯后，才能下降到 30 米（100 英尺）以下，否则必须复飞。 <span class="src">【出处】§5.5</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 23 题</span>C0047 条款批准的 RVR550 米Ⅰ类 ILS 进近着陆最低标准是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">经局方在运行规范 C0047 条款批准，飞行机组使用 C0047(b)批准的特定机型的 HUD 或自动驾驶仪或飞行指引仪运行时，在无接地区灯和/或中心线灯的情况下，可以使用RVR550 米（1800 英尺）的Ⅰ类 ILS 进近着陆最低标准。 <span class="src">【出处】§5.6</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 24 题</span>在建立目视参考前后，PF 与 PM 的分工建议是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）建立目视参考前：PF 负责操纵（自动驾驶接通时监控其状态、随时准备接管；断开后主要负责操纵并保持正确水平航径、下降剖面及参数稳定）；PM 保持对飞行数据和外部情况的交替监控，提醒 PF 并作为备份，按进近阶段报告所获得的目视参考。<br>（2）PM 报告建立目视参考后：PF 保持正常坐姿，避免前倾寻找目视参考造成动作变形；保持里外结合，避免丢失飞机状态；时刻保持复飞心态，小心修正偏差。PM 继续保持里外结合监控，失去目视参考或偏差过大时提醒 PF 及时复飞并做好备份。 <span class="src">【出处】§6.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 25 题</span>PM 在对外观察时应避免什么？为什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">应避免身体前倾，尽量保持与 PF 相同的视线，防止因视线角度不同造成 PF 的误判。 <span class="src">【出处】§6.2.1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 26 题</span>关于标准喊话，通告向机组明确了什么重要理念？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">运营人需明确：建立目视参考并不代表能够安全落地；机长应根据建立目视参考后飞机所处的位置和状态，决定立即复飞还是继续落地。 <span class="src">【出处】§6.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 27 题</span>通告对运营人关于安全文化和复飞的政策要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）应以“三个敬畏”为内核，牢固树立底线思维和红线意识；严禁因飞行机组合理的复飞，以任何形式处罚或质疑飞行员的决策。<br>（2）应根据机型手册完善进近简令和标准操作程序，考虑增加距接地区 30 米（100 英尺）的决断政策及标准喊话。 <span class="src">【出处】§7.1、§7.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 28 题</span>为什么同时有能见度和 RVR 数据时应以 RVR 为准？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">气象报告中的能见度可能为“主导能见度”（观测到的达到或超过四周一半或机场地面一半范围所具有的能见度值），并不一定代表跑道方向的机组可见能力。 <span class="src">【出处】附件 1 §1.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 29 题</span>浅雾(MIFG)为何可能导致 RVR 观测数据失真？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">MIFG 通常与高压气团天气和辐射雾有关，位置和浓度可能迅速变化，机场 RVR 可能不准确，在拉平高度附近可能突然丢失目视参考。 <span class="src">【出处】附件 1 §1.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 30 题</span>本通告中“着陆”的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">指飞机从高于着陆表面 30 米（100 英尺）到主轮接地，随后滑跑减速至地面滑行速度（通常为地速 30 海里/小时以下）的过程。 <span class="src">【出处】§4 定义</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 31 题</span>“瞄准点”的定义是什么？使用时需注意什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）为方便机组在目视阶段保持恒定进近剖面而选定的跑道道面上的一个参考点；理想状态下进近中飞机与瞄准点之间的下滑角应保持恒定。<br>（2）注意：瞄准点非飞机实际接地的位置。 <span class="src">【出处】§4 定义</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 32 题</span>“接地带”和“跑道入口”的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）接地带：供着陆飞机越过跑道入口后，最早接触的那部分跑道。<br>（2）跑道入口：跑道可用着陆部分的起端。 <span class="src">【出处】§4 定义（MH5001-2021）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 33 题</span>着陆阶段“六防”是指什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">防不稳定进近、防场外接地、防冲偏、防擦碰、防重着陆、防跑道入侵。 <span class="src">【出处】§5 常见风险</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 34 题</span>“防不稳定进近”风险主要体现在哪三方面？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）仪表/目视进近中未按公司手册要求在规定最低高度建立着陆构型；<br>（2）进近中飞行参数偏离公司手册规定的稳定进近标准；<br>（3）无法用正常机动和下降率使飞机回到预定航径，未果断复飞。 <span class="src">【出处】§5.1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 35 题</span>“防场外接地”风险主要指什么？其三种表现是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）主要指进近阶段忽视近地警告或所需目视参考造成的可控飞行撞地。<br>（2）三种表现：未建立所需目视参考或建立后丢失，未能及时复飞；未有效结合飞行仪表做好内外参考，低于正确进近剖面；目视错觉（桌面跑道效应、黑洞/白洞效应等）造成对进近剖面的误判。 <span class="src">【出处】§5.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 36 题</span>“防擦碰”风险中的擦机尾风险有哪些表现？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">飞机配载错误；着陆弹跳后处置不正确；接地前俯仰操纵粗猛（或操纵叠加）；拉平中因高度误判或速度过大造成长平飘；复飞时未遵循飞行手册操纵要领，速度不能及时满足复飞要求且带杆量过大过早。 <span class="src">【出处】§5.4.1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 37 题</span>翼尖或发动机吊舱擦地风险的原因是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">尾流、阵风、风切变等天气造成低空坡度大；机组修正过量或操纵叠加导致低空坡度过大。 <span class="src">【出处】§5.4.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 38 题</span>“防重着陆”风险中，关于自动驾驶仪断开和油门有哪些要点？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）在低于断开自动驾驶仪的高度限制断开，机组没有足够时间适应操纵感应，失去有效控制导致重着陆；<br>（2）错误的时机拉出反推或反桨；以及入口能量过小或过大、错误俯仰控制（推拉杆）、低空风切变（含未触发告警）未及时复飞等。 <span class="src">【出处】§5.5</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 39 题</span>“防跑道入侵”风险的四个方面是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">未规范陆空通话标准；未严格遵守管制指令；未加强跑道区域观察；未遵守机场道面灯光指示。 <span class="src">【出处】§5.6</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 40 题</span>关于座椅（含扶手）和坐姿设置，通告的原则要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）应保证飞行员在不改变身体姿势的情况下，全行程控制驾驶盘/杆、油门、脚蹬、刹车、减速板及手轮；<br>（2）在不改变头部位置的情况下，通过视线扫视即可观察到主仪表面板设备与警告灯光布局的上沿和下沿，以及通过遮光板看到机外环境；<br>（3）座椅靠背角度不应向后倾斜过大，避免影响失能或撤离时的应急处置。 <span class="src">【出处】§6.1（3）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 41 题</span>仪表结合目视的要求是什么？何时由仪表阶段转入目视阶段？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）未建立所需目视参考前，按“仪表阶段”要求用仪表指示控制飞机状态；<br>（2）建立后保持注意力内外兼顾，但仍应以仪表数据为基准，避免目视错觉误判；<br>（3）通过 100 英尺后，按“目视阶段”要求，视线随高度降低逐步从仪表转向目视。 <span class="src">【出处】§6.2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 42 题</span>关于油门设置，通告的核心建议是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">稳定的油门是做好着陆的前提；需要修正速度时，在基准油门附近调整是最快速高效的手段；机型差异须遵守机型手册。 <span class="src">【出处】§6.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 43 题</span>关于拉开始时机，通告的要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）飞行员需根据飞越跑道入口下降率不同选择不同拉开始时机（具体数值参考机型手册）：入口下降率较大需提早拉开始，反之需推迟。<br>（2）拉开始动作应柔和，重点是逐渐减缓下降率，随油门减小逐渐增加俯仰姿态，理想状态下接地时油门收至慢车位；避免接地瞬间过大杆量输入。 <span class="src">【出处】§6.5</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 44 题</span>侧风着陆有哪三种方法？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">偏流法（Touchdown In Crab）、侧滑法（Sideslip or Wing Low）、拉平过程中消除偏流（De-Crab During Flare）。 <span class="src">【出处】§6.6</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 45 题</span>偏流法的做法及其风险是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）做法：保持航向与跑道中线间的偏流角、机翼水平直至主轮接地，主轮接地后前轮接地前用方向舵消除偏流，同时向上风压盘/杆保持机翼水平。<br>（2）风险：侧风接近限制值时偏流角大，带偏流接地及消除偏流过程易造成侧向过载大，极端情况可能损坏起落架和轮胎；主轮接地后方向坡度控制难度增加，湿滑道面更复杂，粗猛蹬舵可能造成“侧滑”。 <span class="src">【出处】§6.6（1）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 46 题</span>侧滑法的做法及其风险是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）做法：拉平开始前向下风抵舵使纵轴对准跑道方向，同时向上风压盘/杆消除偏流，保持纵轴与跑道方向一致直到接地。<br>（2）风险：容易带坡度接地，增大擦发动机吊舱/翼尖风险；导致气动性衰减，增加重着陆和擦机尾风险；气流变化下很难保持固定舵量和盘量，易造成低空状态不稳定。不推荐在颠簸和阵风条件下仅使用侧滑法。 <span class="src">【出处】§6.6（2）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 47 题</span>为何说“拉平过程中消除偏流”是侧风推荐落地手法？其要点是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">可有效弥补偏流法和侧滑法的风险。要点：五边保持偏流角进近；拉平开始后选合适时机用侧滑法尽可能减小偏流角；抵舵压盘/杆时机不宜过早且协调一致，防止动作粗猛；小侧风时接地前抵舵消偏流同时压上风盘使机翼水平，大侧风时拉平中消除部分偏流角、上风面主轮先接地可接受，接地后消除剩余偏流并保持机翼水平滑跑。 <span class="src">【出处】§6.6（3）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 48 题</span>着陆弹跳如何改出？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）轻微弹跳：可保持或重新建立正常着陆姿态，按需增加推力控制下降率，避免粗猛推拉操纵杆。<br>（2）高弹跳：不建议尝试着陆，应保持俯仰姿态并开始复飞；二次接地可以接受，保持俯仰姿态可降低损坏飞机风险；只有在调整好复飞推力、建立正上升率之后才能开始改变构型。 <span class="src">【出处】§6.7</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 49 题</span>着陆滑跑中关于接地和前轮接地的要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">应尽量避免大于慢车或增加推力的接地（会引起抬头趋势且刹车系统不能及时生效，增加滑跑距离）；主轮接地后应控制前轮柔和接地，避免在大速度滑跑时盲目增加带杆量。 <span class="src">【出处】§6.8</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 50 题</span>减速板和反推的使用要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）减速板对着陆停止性能影响很大（尤其湿滑道面）：主轮接地后 PM 监控自动减速板工作并标准喊话，自动放出失效须立即人工放出（某些机型不能人工放出须按机型设备限制）。<br>（2）反推能有效减少刹车损耗、湿滑道面提供更好停止性能，高速时更有效：主轮接地后立即按需使用，PM 监控工作状态和减速情况并喊话；接近收回空速时柔和一致减小反推；单个反推不工作时按手册及时收回有助于低速方向控制。 <span class="src">【出处】§6.9、§6.10</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 51 题</span>滑跑中方向控制的原则是什么？湿滑道面上风偏转如何处置？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）滑跑中用方向舵可有效控制方向，随速度降低效应减弱；发生较大偏转时，应首先确保飞机在正确的滑跑方向上，而非急于回到中心线，避免粗猛方向舵输入防止偏出跑道。<br>（2）侧风条件下湿滑道面接地后向上风面偏转时，应把反推减至慢车并松开刹车，使飞机回到正确滑跑方向，之后再按需重新使用反推和刹车。 <span class="src">【出处】§6.12</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 52 题</span>脱离跑道的控制要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">减速到机型手册规定的手轮使用限制速度之前不要使用手轮；使用快速脱离道应遵守快速道脱离速度限制；如需使用快速道之外道口脱离，应保持跑道方向、减速到更小滑行速度后用手轮转弯，防止偏出滑行道。 <span class="src">【出处】§6.13</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 53 题</span>关于做好复飞准备，通告明确了什么关键理念？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）复飞是保证安全的重要手段，是正常飞行程序的一部分，复飞意识应贯穿整个进近、着陆阶段；<br>（2）机组需明确：复飞的目的是确保飞机安全，而非避免 QAR 接地重、接地远等的超限。 <span class="src">【出处】§6.14</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 54 题</span>本通告的背景和目的是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）雨中着陆受目视参考恶化、道面摩擦系数降低、滑水风险增大等多重不利因素影响，是冲、偏出跑道等事故及征候的高发场景。<br>（2）目的：提示雨中着陆运行风险、规范机组操纵行为、提高安全运行裕度。本通告仅作参考，不替代机型手册程序；作为《着陆》（OSB-2024-02）与《稳定进近》（OSB-2024-04）在降水场景下的补充性运行指导，配套使用。 <span class="src">【出处】§1 背景和目的</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 55 题</span>本通告的适用范围是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">适用于按 CCAR-121 部运行的承运人及飞行机组成员；对使用 CCAR-25 部型号合格证适航标准运输类飞机的其他运营人仅供参考。 <span class="src">【出处】§2 适用范围</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 56 题</span>雨中着陆的五类主要风险是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）进近阶段目视参考受限风险；（2）过晚脱开自动驾驶仪风险；（3）拉平阶段视觉错觉风险；<br>（4）侧风/阵风条件下方向失控风险；（5）湿滑道面刹车效能下降风险。 <span class="src">【出处】§4 主要风险</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 57 题</span>拉平阶段视觉错觉的核心风险是什么？昼间与夜间分别易产生何种误判？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）降水改变视觉效果引发拉平偏差，是雨中着陆的核心风险。<br>（2）昼间降水削弱进近灯光表观强度，易误判跑道偏远；夜间降水增强进近灯光表观亮度，易误判跑道偏近。<br>（3）风挡雨水散射折射模糊视野、湿道面光线反射复杂，干扰对俯仰、坡度、位置、运动趋势的判断，易引发接地水平位置偏差大、长平飘、重着陆及弹跳，低高度复飞增加可控飞行撞地和擦机尾风险。 <span class="src">【出处】§4.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 58 题</span>制动阶段侧风/阵风条件下方向失控的机理是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）低空拉平出现位置偏差时，蹬舵仅能改变航向、无法即刻有效改变航迹，错误使用方向舵或反向驾驶盘会持续偏离跑道中线；<br>（2）接地后方向未稳即使用最大反推，反推侧向力与侧风叠加增大下风侧偏出风险；污染/湿滑道面上反推和大刹车力削弱横向控制效能，难以修正回中心线甚至偏出跑道。 <span class="src">【出处】§4.4</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 59 题</span>进近阶段的防控措施有哪些？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）进近简令中充分评估降水影响（降水量及分布、跑道表面状况代码 RWYCC、刹车效应报告、侧风阵风分量、能见度和 RVR 等），提前完成着陆性能评估，持续关注变化，针对最恶劣场景做好决策；<br>（2）严格遵守稳定进近要求；计划人工着陆时避免过低高度脱开自动驾驶，尽早适应感知飞机状态；PM 持续监控重要仪表、风向风速，交叉核对仪表与目视参考，及时提醒偏差。 <span class="src">【出处】§5.1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 60 题</span>着陆拉平阶段，何种情况视为失去所需目视参考？应如何处置？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）无法依靠目视参考有效判断航空器下沉与位置，或短时失去目视参考，均视为失去所需目视参考，应立即复飞。<br>（2）应关注擦机尾风险，严格执行低高度复飞程序。 <span class="src">【出处】§5.2（2）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 61 题</span>接地滑跑阶段的防控措施有哪些？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）应在接地区内扎实接地、击破水膜，确保减速板及时升起、主轮正常起旋，避免接地滑水；<br>（2）反推在高速滑跑阶段减速效果最佳、是湿滑道面不依赖摩擦力的有效减速手段，但侧风下方向未稳时应先用较小反推量、优先控制方向；<br>（3）减速至机型手册规定的前轮转弯手轮使用速度前不应使用手轮；密切监控减速率和运动趋势，不当差动刹车会加剧偏转。 <span class="src">【出处】§5.3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 62 题</span>雨中着陆专项训练的五个科目分别是什么？（型别教员应知应会）<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）科目一：雨天基准落地（昼间、静风，建立操纵与判断基准）；<br>（2）科目二：强扰动着陆与晚脱开自动驾驶体验（夜间、强阵风，约 200ft 晚脱开AP）；<br>（3）科目三：低空动态扰动修正（夜间、200ft 注入侧顶风 8m/s）；<br>（4）科目四：低空动态扰动修正（昼间、200ft 注入正侧风 8m/s+阵风，技能迁移）；<br>（5）科目五：压力决策（夜间、局部雾、约 20ft 复飞，不接地）。 <span class="src">【出处】雨中着陆专项训练科目</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 63 题</span>雨中着陆专项训练的总体目标是什么？识别的五类典型风险是什么？（型别教员应知应会）<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）总目标：通过五个递进加压科目，使受训人员了解雨中、风向风速短时改变、视线模糊、刹车效应变差等不利因素叠加影响下的风险，提高人工操纵技能和综合决策能力。<br>（2）五类风险：自动驾驶断开晚；低高度风向风速变化造成航迹偏差；降水造成视线受限干扰拉平；湿滑道面滑跑方向修正中的滑水；道面摩擦减小、急于脱离跑道、速度过快的偏出风险。 <span class="src">【出处】专项训练 §一</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 64 题</span>雨中着陆专项训练的通用模拟机设置是什么？（型别教员应知应会）<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）位置：五边 3 海里、着陆构型、Vref、下滑道与航向道已建立、满足稳定进近要素；<br>（2）降水与道面：大雨、跑道积水 3mm、刹车效应差；能见度 0.8 公里（RVR800米）；间断雨刷；<br>（3）灯光：接地带灯关闭、其余灯光强度 4（科目二/三/五中线灯强度 1，科目四按默认但不设中线灯）；<br>（4）滑跑：科目一至四落地后完整滑跑至减速脱离，科目五以复飞结束。 <span class="src">【出处】专项训练 §二（一）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 65 题</span>科目二中“晚脱开自动驾驶”的反应窗口如何变化？（型别教员应知应会）<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">自动驾驶保持至约 200ft 或更低才断开，反应窗口由常规约 10 秒压缩至约 1 秒；断开后第一时间稳定姿态、制止强阵风造成的偏差。 <span class="src">【出处】专项训练 §三（二）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 66 题</span>关于风切变警告和复飞决策，专项训练提示了什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）多数飞机风切变警告在 50 英尺以下会被抑制，进近落地过程中要对“突然出现大的航径变化”保持敏感，当偏差无有效修正空间时不强行修正、果断复飞；<br>（2）DA/DH 或 MDA/MDH 以下遇强降水、低云、团雾无法判明进近或着陆参照物，果断复飞。 <span class="src">【出处】专项训练 §一 2 综合决策</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 67 题</span>制定本通告的背景和目的是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）复飞是保障飞行安全的最后一道防线。气象条件不满足着陆标准、机组无法保持稳定进近、管制指挥等因素均可能导致不同高度和情景下的复飞。<br>（2）由于复飞发生概率较低、机组经验有限，复飞前准备、复飞意识与决策、简令、标准喊话、处置动作和工作负荷管理尤为关键；制定本通告以规范复飞操作程序、明确不同情景处置要点。 <span class="src">【出处】§一 背景和目的</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 68 题</span>本通告的适用范围是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">适用于 B757 及 B767 机型全体飞行机组；在公司修订《标准操作程序》（SOP）之前，使用本通告公布的复飞程序。 <span class="src">【出处】§二 适用范围</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 69 题</span>复飞的定义是什么？按高度和操纵特点分为哪几类？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）复飞是指飞行员放弃进近或着陆而采取的特定操作程序。<br>（2）按高度和操纵特点分为：高高度复飞、正常高度复飞、低高度复飞。高高度与正常高度复飞也称“中止进近”，低高度复飞也称“中断着陆”。 <span class="src">【出处】§四 复飞相关概念</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 70 题</span>高高度复飞的定义和关注要点是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">指高度高于或接近复飞高度的复飞。此期间高度接近复飞程序要求的改平高度，机组应重点关注高度变化方式，按需使用推力；须考虑突破高度限制及超构型限速和失速风险；如不能满足管制指令要求保持的高度，应及时报告管制员以获得协助。 <span class="src">【出处】§四 1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 71 题</span>正常高度复飞的定义和关注要点是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">指高度介于复飞高度与 DA/H、MDA/H 之间的复飞。正常情况下可按机型手册复飞程序执行；机组要考虑水平航迹监控，防止突破高度限制及飞机超襟翼限制速度、误收襟翼或设置襟翼错序；须考虑超构型速度和失速风险。 <span class="src">【出处】§四 2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 72 题</span>低高度复飞（中断着陆）的定义和最大风险是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">指高度低于 DA/H、MDA/H 至接地的复飞。此阶段时间压力随高度降低而增加，对操作准确性要求高；较低高度（存在触地可能）的复飞动作与正常复飞存在差异，应重点关注擦机尾风险。 <span class="src">【出处】§四 3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 73 题</span>100 英尺以下至接地的低高度复飞，为何强调不改动构型？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）此阶段复飞风险最大、存在擦机尾风险。在飞机未进入稳定复飞状态且没有足够离地间距前，切勿使用大姿态，应先稳住杆，待由下降转为稳定复飞状态后再逐渐增加姿态跟住指引；PM 及时提醒过大过快的姿态变化。<br>（2）切勿改变飞机构型（襟翼、起落架）——改变构型会增加抬头力矩，叠加推力增加导致的抬头力矩，大大增加擦机尾风险。 <span class="src">【出处】§四 3（2）</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 74 题</span>低高度复飞期间起落架瞬间接触跑道是否可接受？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">可以接受，此过程中可能引起飞机弹跳，如果出现弹跳，继续执行上述程序。 <span class="src">【出处】§四 3</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 75 题</span>接地后中断着陆的定义是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）指在接地时或接地后、开始使用反推之前，因跑道环境中有障碍物、剩余跑道长度不足以继续着陆，或从低能量状态过渡到复飞；应保持着陆襟翼形态，加速爬升以脱离跑道环境。<br>（2）注：着陆时 GA 电门在飞机快接地和地面上时被抑制，但复飞时仍要求按压 GA 以保持良好习惯。 <span class="src">【出处】附件 2 §二 2</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 76 题</span>100 英尺以下至接地前中断着陆，PM 的姿态监控要点是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）核实起始姿态不超过 5 度（B767）或 7.5 度（B757）；如姿态不正确，喊话“姿态大”或“注意姿态”。<br>（2）待状态稳定（无触地风险、姿态稳定、高度表和垂直速度表建立正上升率）后核实并喊话“状态稳定”，若不稳定则及时提醒直至稳定。 <span class="src">【出处】附件 2 §二 1</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 77 题</span>着陆跳跃的成因是什么？小幅跳跃和高跳跃分别如何处置？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）成因：起始接地过程中若推力手柄不在慢车位，即使减速板已预位也无法自动放出，可能导致跳跃着陆；此时收至慢车可能自动放出减速板致升力丧失、机头上仰，造成机尾擦地或重着陆。<br>（2）小幅跳跃如决定继续落地：保持或重新建立正常着陆姿态，按需增加推力控制下降率。<br>（3）高跳跃应执行复飞：前推推力至复飞推力、柔和控制姿态、证实减速板收回、起始姿态不超 5 度（B767）/7.5 度（B757）。 <span class="src">【出处】附件 2 §二 3-5</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 78 题</span>复飞程序的一般要求是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）所有复飞应按公布的复飞程序飞行；在复飞点之前执行复飞，水平航迹应在飞越复飞点后才可沿公布程序转弯（如 ATC 有其他要求按 ATC 指令执行）；<br>（2）复飞程序完成后，PF 应指令执行“起飞后”检查单。 <span class="src">【出处】附件 1 §一</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 79 题</span>典型复飞程序（100 英尺以上）中 PF/PM 的关键动作与喊话是什么？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">（1）PF 喊“复飞”，同时按压 GA 电门、前推推力手柄至复飞推力、柔和抬机头至起始复飞姿态（不得因按压 GA 电门而延误增加推力）；PM 核实复飞推力增加及 FMA 复飞方式。<br>（2）PF 喊“襟翼 20，调定复飞推力”，PM 将襟翼手柄置于 20 并核实推力；核实正上升后 PF 喊“收轮”。<br>（3）RA400 英尺以上调置/核实复飞高度与飞行指引，接通 LNAV 或 HDG SEL，按需调复飞导航频率，状态稳定后联系 ATC；<br>（4）在加速高度或 1000 英尺 AFE（以较高者为准）接通 VNAV 或高度层改变、核实爬升推力、按计划收襟翼、截获复飞高度后关滑行灯/脱离灯/NOSE 灯（夜间）、起落架手柄关断位，执行起飞后检查单。 <span class="src">【出处】附件 1 §二</span></div></div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="q"><span class="no">第 80 题</span>如空速位于速度带琥珀色区，坡度有何限制？<span class="arrow">▾</span></div>
+      <div class="a"><div class="a-inner">如空速位于速度带琥珀色区以内，限制坡度 15°。 <span class="src">【出处】附件 1 §二</span></div></div>
+    </div>
+</div>
+<script>
+function toggleAll(open) {
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.classList.toggle('open', open);
+  });
+}
+</script>
+</body>
+</html>
