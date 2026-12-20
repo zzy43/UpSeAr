@@ -1,0 +1,116 @@
+/* ============================================================
+ * GPS 干扰地图 —— 样式
+ * 结构：顶栏（标题 / 控件 / 图例）＋ 地图 ＋ 底部状态 ＋ 右下信息框
+ * ============================================================ */
+
+:root {
+  --bg: #10141a;
+  --panel: #4E148C;
+;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #e8edf5;
+  --text-dim: rgba(232, 237, 245, 0.62);
+  --text-faint: rgba(232, 237, 245, 0.4);
+
+  /* 三级干扰的颜色（和 gpsjam.org 一样） */
+  --low: #2fd44a;
+  --mid: #ffcc33;
+  --high: #ff3b30;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- 顶栏 ---------- */
+
+header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  z-index: 1000;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+.brand .sat { font-size: 22px; line-height: 1; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+select, input[type="date"], input[type="text"], .btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+select:hover, input[type="date"]:hover, input[type="text"]:hover, .btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* 日期框里那个日历小图标默认是黑的，用 color-scheme: dark 让它跟页面一样走白字白图标 */
+input[type="date"] { color-scheme: dark; }
+
+/* 「更新数据」前面那个日期框：占位文字走淡色 */
+#updateDate { width: 112px; }
+#updateDate::placeholder { color: var(--text-faint); }
+
+label.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+}
+label.chk input { accent-color: var(--low); width: 15px; height: 15px; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend i {
+  width: 13px; height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-block;
+}
+
+/* ---------- 地图 ---------- */
+
+#map {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #0c1015;
+}
+
+/* ---------- 小屏 ---------- */
+
+@media (max-width: 720px) {
+  .legend { margin-left: 0; }
+}

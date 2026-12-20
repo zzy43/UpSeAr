@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆通航空 | GPS干扰地图</title>
+<link rel="icon" type="image/jpg" href="logo.png">
+
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="Logo" class="logo-icon" style="width: 40px; height: 40px; object-fit: contain;">
+    <div>
+      <h1>圆通航空|GPS干扰地图</h1>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>日期 <select id="dateSel"></select></label>   
+
+    <select id="baseSel" title="底图">
+      <option value="gaode">高德</option>
+      <option value="street">街图</option>
+      <option value="imagery">影像</option>
+      <option value="topo">地形</option>
+      <option value="nav">航图</option>      
+    </select>
+
+    <!-- <button class="btn" id="btnOnline">联网获取</button> -->
+
+    <button class="btn" id="btnUpdate">更新数据</button>
+    <input type="text" id="updateDate" placeholder="yyyy/mm/dd" title="要下哪一天的数据（yyyy/mm/dd，留空 = 最新一天）">
+
+    
+    <label class="chk"><input type="checkbox" id="showLow" checked>绿</label>
+    <label class="chk"><input type="checkbox" id="showMid" checked>黄</label>
+    <label class="chk"><input type="checkbox" id="showHigh" checked>红</label>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--low)"></i>低 0-2%</span>
+    <span><i style="background:var(--mid)"></i>中 2-10%</span>
+    <span><i style="background:var(--high)"></i>高 &gt;10%</span>
+  </div>
+</header>
+
+<div id="map"></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/h3-js.js"></script>
+<script src="data/gpsjam-data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
