@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>飞行员画像（样板）</title>
 <style>
   body { font-family: "Microsoft YaHei", sans-serif; margin: 0 auto; padding: 24px; max-width: 980px; color: #222; }
@@ -13,6 +14,11 @@
   #tbl th, #tbl td { padding: 6px 12px; }
   #chart { flex: 0 0 auto; }
   #chart svg { display: block; width: 420px; height: 420px; max-width: 100%; }
+  .btns { margin: 0 0 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btns button { padding: 6px 14px; font-size: 14px; cursor: pointer; border: 1px solid #bbb; background: #f7f7f7; border-radius: 3px; }
+  .btns button:hover { background: #eee; }
+  body.hide-real #tbl .real { display: none; }
+  .notes { font-size: 14px; line-height: 1.9; padding-left: 24px; }
   .tblwrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   svg { border: 1px solid #ddd; }
   table { border-collapse: collapse; font-size: 14px; }
@@ -26,6 +32,7 @@
   table.basic { border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
   table.basic th, table.basic td { border: 1px solid #dcdcdc; padding: 6px 22px; text-align: center; }
   table.basic th { background: #f5f5f5; font-weight: 600; }
+  table.basic a, table.basic a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; -webkit-text-decoration: none !important; }
   .info { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; margin-bottom: 16px; }
   .info span { color: #666; }
   .info b { color: #222; font-weight: 600; }
@@ -110,11 +117,16 @@
 </table>
 </div>
 
+<div class="btns">
+  <button id="btnAvg" type="button">显示部门平均分雷达图</button>
+  <button id="btnReal" type="button">隐藏实际得分</button>
+</div>
+
 <div class="wrap">
   <div id="chart"></div>
   <div class="tblwrap">
     <table id="tbl">
-      <thead><tr><th>维度</th><th>得分</th><th>负责部门</th></tr></thead>
+      <thead><tr><th>维度</th><th class="real">得分</th><th>部门平均分</th><th>负责部门</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -141,15 +153,15 @@
 <script>
 /* ====== 1. 数据（改这里即可） ====== */
 const DATA = [
-  { name: '理论知识', value: 82, dept: '运技部' },
-  { name: '操作技巧', value: 91, dept: '运技部' },
-  { name: '飞行作风', value: 88, dept: '飞行部' },
-  { name: '信息上报', value: 76, dept: '安监部' },
-  { name: 'SOP执行',  value: 94, dept: '飞行部' },
-  { name: '飞行品质', value: 85, dept: '运技部' }
+  { name: '理论知识', value: 82, avg: 85, dept: '运技部' },
+  { name: '操作技巧', value: 91, avg: 87, dept: '运技部' },
+  { name: '飞行作风', value: 88, avg: 86, dept: '飞行部' },
+  { name: '信息上报', value: 76, avg: 81, dept: '安监部' },
+  { name: 'SOP执行',  value: 94, avg: 89, dept: '飞行部' },
+  { name: '飞行品质', value: 85, avg: 83, dept: '运技部' }
 ];
 
-/* ====== 2. 绘制雷达图（纯 SVG，无依赖） ====== */
+/* ====== 2. 绘制雷达图（实际得分 + 部门平均分，纯 SVG） ====== */
 (function drawRadar(data, size = 420) {
   const cx = size / 2, cy = size / 2;
   const r = size / 2 - 96;          // 半径（留出四周文字空间，避免被裁切）
@@ -179,15 +191,18 @@ const DATA = [
     svg.push(`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e0e0e0"/>`);
   });
 
-  // 数据多边形
-  const dpts = data.map((d, i) => pt(i, d.value).map(x => x.toFixed(1)).join(',')).join(' ');
-  svg.push(`<polygon points="${dpts}" fill="rgba(30,120,255,0.18)" stroke="#1e78ff" stroke-width="2"/>`);
+  const series = (key, stroke, fill) => {
+    const pts = data.map((d, i) => pt(i, d[key]).map(x => x.toFixed(1)).join(',')).join(' ');
+    let s = `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    data.forEach((d, i) => {
+      const [x, y] = pt(i, d[key]);
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${stroke}"/>`;
+    });
+    return s;
+  };
 
-  // 数据点
-  data.forEach((d, i) => {
-    const [x, y] = pt(i, d.value);
-    svg.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#1e78ff"/>`);
-  });
+  svg.push(`<g id="actualLayer">${series('value', '#1e78ff', 'rgba(30,120,255,0.18)')}</g>`);
+  svg.push(`<g id="avgLayer" style="display:none">${series('avg', '#e08a00', 'rgba(224,138,0,0.16)')}</g>`);
 
   // 维度名称
   data.forEach((d, i) => {
@@ -195,7 +210,7 @@ const DATA = [
     let anchor = 'middle';
     if (Math.cos(ang(i)) > 0.3) anchor = 'start';
     else if (Math.cos(ang(i)) < -0.3) anchor = 'end';
-    svg.push(`<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="13" text-anchor="${anchor}">${d.name} ${d.value}</text>`);
+    svg.push(`<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="13" text-anchor="${anchor}">${d.name}</text>`);
   });
 
   svg.push('</svg>');
@@ -205,17 +220,39 @@ const DATA = [
 /* ====== 3. 分数表 ====== */
 (function fillTable(data) {
   const tbody = document.querySelector('#tbl tbody');
-  let sum = 0;
+  let sum = 0, sumAvg = 0;
   data.forEach(d => {
     sum += d.value;
+    sumAvg += d.avg;
     tbody.insertAdjacentHTML('beforeend',
       `<tr><td>${d.name}</td>`
-      + `<td class="num"><a class="score" href="#" title="查看「${d.name}」得分详情">${d.value}</a></td>`
+      + `<td class="num real"><a class="score" href="#" title="查看「${d.name}」得分详情">${d.value}</a></td>`
+      + `<td class="num">${d.avg}</td>`
       + `<td class="dept">${d.dept}</td></tr>`);
   });
   tbody.insertAdjacentHTML('beforeend',
-    `<tr class="total"><td>平均</td><td class="num">${(sum / data.length).toFixed(1)}</td><td class="dept">—</td></tr>`);
+    `<tr class="total"><td>平均</td><td class="num real">${(sum / data.length).toFixed(1)}</td>`
+    + `<td class="num">${(sumAvg / data.length).toFixed(1)}</td><td class="dept">—</td></tr>`);
 })(DATA);
+
+/* ====== 3.1 按钮：平均分图层 / 实际得分 ====== */
+(function bindButtons() {
+  const avgLayer = document.getElementById('avgLayer');
+  const btnAvg = document.getElementById('btnAvg');
+  btnAvg.addEventListener('click', () => {
+    const show = avgLayer.style.display === 'none';
+    avgLayer.style.display = show ? '' : 'none';
+    btnAvg.textContent = show ? '隐藏部门平均分' : '显示部门平均分';
+  });
+
+  const actualLayer = document.getElementById('actualLayer');
+  const btnReal = document.getElementById('btnReal');
+  btnReal.addEventListener('click', () => {
+    const hide = document.body.classList.toggle('hide-real');
+    actualLayer.style.display = hide ? 'none' : '';
+    btnReal.textContent = hide ? '显示实际得分' : '隐藏实际得分';
+  });
+})();
 
 /* ====== 4. 2026 年飞行小时（单位：分钟，null 表示无数据；起降次数单独数组） ====== */
 const FLIGHT_MIN = [
@@ -334,6 +371,12 @@ const QUALS = [
   });
 })(QUALS);
 </script>
+
+<h2>注意事项</h2>
+<ol class="notes">
+  <li>若某项得分低于部门平均分达到一定分值，负责部门需对该飞行员制定相应措施。</li>
+  <li>得分数据需动态变化，至少每月分值应更新一次。</li>
+</ol>
 
 </body>
 </html>
