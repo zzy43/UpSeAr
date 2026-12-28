@@ -8,13 +8,20 @@
 <meta name="description" content="本画像综合展示飞行员各维度能力得分与部门平均分对比，得分数据按月动态更新。低于平均分的项目，由负责部门对该飞行员制定相应措施并跟踪落实。">
 <meta property="og:title" content="飞行员画像（样板）">
 <meta property="og:description" content="本画像综合展示飞行员各维度能力得分与部门平均分对比，得分数据按月动态更新。低于平均分的项目，由负责部门对该飞行员制定相应措施并跟踪落实。">
-<meta property="og:image" content="logo.png">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://zzy43.github.io/UpSeAr/share.png">
+<meta property="og:site_name" content="飞行员画像">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zzy43.github.io/UpSeAr/share.png">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
   body { font-family: "Microsoft YaHei", sans-serif; margin: 0 auto; padding: 24px; max-width: 980px; color: #222; }
   h1 { font-size: 20px; margin: 0 0 16px; }
+  .phead { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .phead .plogo { width: 56px; height: 56px; border-radius: 50%; flex: 0 0 auto; }
+  .phead h1 { margin: 0 0 4px; }
+  .pdesc { font-size: 13px; color: #666; line-height: 1.7; margin: 0; }
   .wrap { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
   .wrap > .tblwrap { flex: 0 0 auto; }
   #tbl { width: auto; }
@@ -93,28 +100,43 @@
 
   /* ===== 手机 ===== */
   @media (max-width: 640px) {
-    body { padding: 12px; }
+    body { padding: 10px; }
     h1 { font-size: 18px; margin-bottom: 12px; }
     h2 { font-size: 15px; margin: 20px 0 8px; }
-    table { font-size: 13px; }
-    th, td { padding: 5px 8px; }
+    .phead { gap: 10px; margin-bottom: 14px; align-items: flex-start; }
+    .phead .plogo { width: 40px; height: 40px; }
+    .pdesc { font-size: 12px; line-height: 1.6; }
+    .btns { gap: 8px; }
+    .btns button { flex: 1 1 45%; font-size: 13px; padding: 8px 6px; }
+    table { font-size: 12px; }
+    th, td { padding: 4px 6px; }
     table.basic { width: 100%; }
-    table.basic th, table.basic td { padding: 5px 6px; font-size: 12px; }
-    .wrap { flex-direction: column; gap: 16px; }
+    table.basic th, table.basic td { padding: 5px 4px; font-size: 12px; }
+    table.basic th { white-space: nowrap; }
+    .wrap { flex-direction: column; gap: 14px; }
     #chart { width: 100%; }
     #chart svg { width: 100%; max-width: 100%; margin: 0; }
-    .hgrid td { height: 60px; padding: 4px 2px; }
-    .hgrid .mon { font-size: 14px; }
-    .hgrid .val { font-size: 13px; }
-    .hgrid .cnt { font-size: 11px; }
-    .hgrid.small td { padding: 5px 6px; font-size: 12px; min-width: 62px; }
+    #tbl { width: 100%; }
+    #tbl th, #tbl td { padding: 5px 6px; white-space: nowrap; }
+    .hgrid td { height: 54px; padding: 3px 2px; }
+    .hgrid .mon { font-size: 13px; }
+    .hgrid .val { font-size: 12px; }
+    .hgrid .cnt { font-size: 10px; }
+    .hgrid.small td { padding: 5px 5px; font-size: 12px; min-width: 56px; }
     #qual th, #qual td { padding: 6px 7px; font-size: 12px; white-space: nowrap; }
+    .notes { font-size: 13px; padding-left: 20px; line-height: 1.8; }
   }
 </style>
 </head>
 <body>
 
-<h1>飞行员画像（样板）</h1>
+<div class="phead">
+  <img class="plogo" src="logo.png" alt="logo">
+  <div>
+    <h1>飞行员画像（样板）</h1>
+    <p class="pdesc">本画像综合展示飞行员各维度能力得分与部门平均分对比，得分数据按月动态更新。<br>低于平均分的项目，由负责部门对该飞行员制定相应措施并跟踪落实。</p>
+  </div>
+</div>
 
 <div class="tblwrap">
 <table class="basic">
