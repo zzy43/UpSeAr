@@ -17,7 +17,6 @@
   .btns { margin: 0 0 12px; display: flex; gap: 10px; flex-wrap: wrap; }
   .btns button { padding: 6px 14px; font-size: 14px; cursor: pointer; border: 1px solid #bbb; background: #f7f7f7; border-radius: 3px; }
   .btns button:hover { background: #eee; }
-  body.hide-real #tbl .real { display: none; }
   .notes { font-size: 14px; line-height: 1.9; padding-left: 24px; }
   .tblwrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   svg { border: 1px solid #ddd; }
@@ -118,7 +117,7 @@
 </div>
 
 <div class="btns">
-  <button id="btnAvg" type="button">显示部门平均分雷达图</button>
+  <button id="btnAvg" type="button">显示平均分</button>
   <button id="btnReal" type="button">隐藏实际得分</button>
 </div>
 
@@ -126,7 +125,7 @@
   <div id="chart"></div>
   <div class="tblwrap">
     <table id="tbl">
-      <thead><tr><th>维度</th><th class="real">得分</th><th>部门平均分</th><th>负责部门</th></tr></thead>
+      <thead><tr><th>维度</th><th>得分</th><th>平均分</th><th>负责部门</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -226,12 +225,12 @@ const DATA = [
     sumAvg += d.avg;
     tbody.insertAdjacentHTML('beforeend',
       `<tr><td>${d.name}</td>`
-      + `<td class="num real"><a class="score" href="#" title="查看「${d.name}」得分详情">${d.value}</a></td>`
+      + `<td class="num"><a class="score" href="#" title="查看「${d.name}」得分详情">${d.value}</a></td>`
       + `<td class="num">${d.avg}</td>`
       + `<td class="dept">${d.dept}</td></tr>`);
   });
   tbody.insertAdjacentHTML('beforeend',
-    `<tr class="total"><td>平均</td><td class="num real">${(sum / data.length).toFixed(1)}</td>`
+    `<tr class="total"><td>平均</td><td class="num">${(sum / data.length).toFixed(1)}</td>`
     + `<td class="num">${(sumAvg / data.length).toFixed(1)}</td><td class="dept">—</td></tr>`);
 })(DATA);
 
@@ -242,13 +241,13 @@ const DATA = [
   btnAvg.addEventListener('click', () => {
     const show = avgLayer.style.display === 'none';
     avgLayer.style.display = show ? '' : 'none';
-    btnAvg.textContent = show ? '隐藏部门平均分' : '显示部门平均分';
+    btnAvg.textContent = show ? '隐平均分' : '显示平均分';
   });
 
   const actualLayer = document.getElementById('actualLayer');
   const btnReal = document.getElementById('btnReal');
   btnReal.addEventListener('click', () => {
-    const hide = document.body.classList.toggle('hide-real');
+    const hide = actualLayer.style.display !== 'none';
     actualLayer.style.display = hide ? 'none' : '';
     btnReal.textContent = hide ? '显示实际得分' : '隐藏实际得分';
   });
