@@ -69,8 +69,7 @@
   #qual { border-collapse: collapse; font-size: 14px; }
   #qual th, #qual td { border: 1px solid #dcdcdc; padding: 8px 16px; }
   #qual th { background: #f5f5f5; font-weight: 600; }
-  #qual td.cat { text-align: center; font-weight: 600; background: #fafafa; }
-  #qual td.left { text-align: left; }
+  #qual td.left { text-align: left; background: #f5f5f5; font-weight: 600; }
   #qual td.mid { text-align: center; }
 
   /* 旧样式（保留备用） */
@@ -172,7 +171,7 @@
 <div class="tblwrap">
 <table id="qual">
   <thead>
-    <tr><th>类别</th><th>资质</th><th>启用日期</th><th>到期日期</th><th>剩余天数</th></tr>
+    <tr><th>资质</th><th>启用日期</th><th>到期日期</th><th>剩余天数</th></tr>
   </thead>
   <tbody></tbody>
 </table>
@@ -361,7 +360,8 @@ const QUALS = [
   { cat: '通讯', items: [
     { name: '中西亚通讯资质',        from: '2026-11-29', to: '长期有效' },
     { name: '日韩通信资质',          from: '2026-12-10', to: '长期有效' },
-    { name: '东南亚及港澳台通讯资质', from: '2026-11-29', to: '长期有效' }
+    { name: '东南亚通讯资质',        from: '2026-11-29', to: '长期有效' },
+    { name: '港澳台通讯资质',        from: '2026-11-29', to: '长期有效' }
   ]}
 ];
 
@@ -385,10 +385,9 @@ const QUALS = [
   };
 
   list.forEach(g => {
-    g.items.forEach((it, i) => {
+    g.items.forEach(it => {
       const to = it.to || addDur(it.from, it.dur);
       let row = '<tr>';
-      if (i === 0) row += `<td class="cat" rowspan="${g.items.length}">${g.cat}</td>`;
       row += `<td class="left">${it.name}</td>`
            + `<td class="mid">${it.from}</td>`
            + `<td class="mid">${to}</td>`
